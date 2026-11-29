@@ -1,142 +1,143 @@
- # The Grand Budapest Hotel · Full Stack App
+# The Grand Budapest Hotel · Full Stack App
 
-Aplicación web full stack inspirada en *The Grand Budapest Hotel*: un sitio para explorar las suites, pre-reservar, hacer check-in online, consultar la carta del hotel y visitar la pastelería Mendl's. Nació como web estática en HTML, CSS y JavaScript y la reconstruí como aplicación React + TypeScript conectada a una API REST propia con Node.js, Express y MongoDB Atlas.
+🇬🇧 English · 🇪🇸 [Leer en español](README.es.md)
 
-**[▶ Ver demo](https://full-stack-the-grand-budapest-hotel.vercel.app/)** · [Versión estática original](https://github.com/arperezch13/The-Grand-Budapest-Hotel)
+Full stack web app inspired by *The Grand Budapest Hotel*: explore the suites, make a pre-booking, check in online, browse the hotel menu and visit Mendl's patisserie. It started as a static site in HTML, CSS and JavaScript, and I rebuilt it as a React + TypeScript app connected to my own REST API built with Node.js, Express and MongoDB Atlas.
 
-## Lo más destacado
+**[▶ Live demo](https://full-stack-the-grand-budapest-hotel.vercel.app/)** · [Original static version](https://github.com/arperezch13/The-Grand-Budapest-Hotel)
 
-- **API REST con CRUD completo** (`GET`, `POST`, `PUT`, `DELETE`) sobre MongoDB Atlas, con validación de datos y códigos de error claros (`400` / `404`).
-- **Frontend en React 19 + TypeScript** con componentes reutilizables, hooks propios y rutas con React Router.
-- **Resiliencia:** si la API no responde, la interfaz sigue funcionando con datos locales tipados.
-- **Bilingüe (EN/ES)** con un contexto global de idioma y la elección guardada en `localStorage`.
-- **Responsive** con menú lateral, animaciones de scroll, contador y efecto de escritura.
-- **Despliegue en Vercel**: la API exporta `app` para funcionar como función serverless.
+## Highlights
+
+- **REST API with full CRUD** (`GET`, `POST`, `PUT`, `DELETE`) on MongoDB Atlas, with data validation and clear error codes (`400` / `404`).
+- **React 19 + TypeScript front end** with reusable components, custom hooks and React Router.
+- **Resilience:** if the API is down, the interface keeps working with typed local data.
+- **Bilingual (EN/ES)** through a global language context, with the choice saved in `localStorage`.
+- **Responsive** side menu, scroll animations, a counter and a typewriter effect.
+- **Deployment-ready:** the API exports `app` so it can be integrated with platforms such as Vercel.
 
 ## Stack
 
-| Capa | Tecnologías |
+| Layer | Technologies |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, React Router |
-| Backend | Node.js, Express 5 (ejecutado con `tsx`) |
-| Base de datos | MongoDB Atlas (driver oficial `mongodb`) |
-| Calidad | ESLint, comprobación de tipos con `tsc` en el build |
-| Despliegue | Vercel |
+| Front end | React 19, TypeScript, Vite, React Router |
+| Back end | Node.js, Express 5 (run with `tsx`) |
+| Database | MongoDB Atlas (official `mongodb` driver) |
+| Quality | ESLint, TypeScript type checking on build |
+| Deployment | Vercel |
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    U[Usuario] --> F[React + TypeScript<br/>Vite · React Router]
-    F -- fetch /api/rooms --> A[API Express 5]
+    U[User] --> F[React + TypeScript<br/>Vite · React Router]
+    F -- fetch /api/rooms --> A[Express 5 API]
     A --> DB[(MongoDB Atlas<br/>GHBudapestRoom.Rooms)]
-    F -. si la API falla .-> L[Datos locales<br/>src/data/rooms.ts]
+    F -. if the API fails .-> L[Local data<br/>src/data/rooms.ts]
 ```
 
-## Decisiones técnicas
+## Technical decisions
 
-- **Fallback de datos locales.** Las habitaciones existen también en `src/data/rooms.ts`. Si MongoDB o la API fallan, la web no se queda vacía; cuando la API responde, sus datos sustituyen a los locales durante la sesión.
-- **Validación en el servidor.** Antes de guardar, la API comprueba cada campo (`slug` con formato `a-z0-9-`, textos obligatorios, `price` numérico ≥ 0, `amenities` como lista de textos) y **descarta los campos no previstos**, para que no entren datos inesperados en la base de datos.
-- **Errores explícitos.** `PUT` y `DELETE` validan el `ObjectId`: devuelven `400` si no es válido y `404` si la habitación no existe. Cualquier ruta desconocida bajo `/api` devuelve `404`.
-- **Un único modelo de habitación.** El tipo de TypeScript del frontend y la validación de la API describen la misma estructura, así un cambio en el modelo se detecta en el build.
-- **Credenciales fuera del repositorio.** La conexión a MongoDB se lee de variables de entorno (`.env` en local, variables del proveedor en producción).
+- **Local data fallback.** Rooms also live in `src/data/rooms.ts`. If MongoDB or the API fails, the site never shows an empty page; when the API responds, its data replaces the local data for the session.
+- **Server-side validation.** Before saving, the API checks every field (`slug` in `a-z0-9-` format, required text fields, `price` as a number ≥ 0, `amenities` as a list of strings) and **drops any unexpected fields**, so no unplanned data reaches the database.
+- **Explicit errors.** `PUT` and `DELETE` validate the `ObjectId`: they return `400` if it is invalid and `404` if the room does not exist. Any unknown route under `/api` returns `404`.
+- **Credentials out of the repository.** The MongoDB connection is read from environment variables (`.env` locally, provider variables in production).
 
-## Capturas
+## Screenshots
 
 <table>
   <tr>
-    <th>Inicio (página completa)</th>
+    <th>Home (full page)</th>
     <th>Suites</th>
-    <th>Reserva</th>
-    <th>Móvil</th>
+    <th>Booking</th>
+    <th>Mobile</th>
   </tr>
   <tr>
-    <td valign="top"><img src="screenshots/home.png" alt="Página de inicio completa" width="220"></td>
-    <td valign="top"><img src="screenshots/suites.png" alt="Suites y habitaciones" width="220"></td>
-    <td valign="top"><img src="screenshots/book-now.png" alt="Formulario de reserva" width="220"></td>
-    <td valign="top"><img src="screenshots/mobile.png" alt="Versión móvil" width="140"></td>
+    <td valign="top"><img src="screenshots/home.png" alt="Full home page" width="220"></td>
+    <td valign="top"><img src="screenshots/suites.png" alt="Suites and rooms" width="220"></td>
+    <td valign="top"><img src="screenshots/book-now.png" alt="Booking form" width="220"></td>
+    <td valign="top"><img src="screenshots/mobile.png" alt="Mobile version" width="140"></td>
   </tr>
 </table>
 
-## Qué aprendí
+## What I learned
 
-- Pasar de una web estática a una arquitectura de componentes y separar responsabilidades (páginas, componentes, hooks, datos, traducciones).
-- Diseñar una API REST pensando en quien la consume: respuestas con formato consistente, validación y códigos de estado correctos.
-- Preparar una aplicación para producción: variables de entorno, build tipado y despliegue en Vercel.
+- Moving from a static site to a component-based architecture, separating responsibilities (pages, components, hooks, data, translations).
+- Designing a REST API with its consumers in mind: consistent responses, validation and correct status codes.
+- Getting an app ready for production: environment variables, a type-checked build and deployment on Vercel.
 
 ---
 
-## Instalación y ejecución en local
+## Run it locally
 
-### Requisitos
+### Requirements
 
-- Node.js compatible con las versiones actuales de Vite y TypeScript.
+- Node.js compatible with current versions of Vite and TypeScript.
 - npm.
-- MongoDB Atlas (solo para cargar las habitaciones desde la API).
+- MongoDB Atlas (only needed to load rooms from the API).
 
-### Instalación
+### Installation
 
 ```bash
 npm install --legacy-peer-deps
 ```
 
-Copia `.env.example` como `.env` en la raíz y rellena tus datos:
+Copy `.env.example` to `.env` in the project root and fill in your details:
 
 ```env
-MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/<opciones>
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/<options>
 PORT=3001
 ```
 
-`MONGODB_URI` es obligatoria para iniciar el servidor. `PORT` es opcional (por defecto `3001`). El archivo `.env` está excluido de Git; no publiques credenciales.
+`MONGODB_URI` is required to start the server. `PORT` is optional (defaults to `3001`). The `.env` file is excluded from Git; never publish credentials.
 
-La API utiliza la base de datos `GHBudapestRoom` y la colección `Rooms`.
+The API uses the `GHBudapestRoom` database and the `Rooms` collection.
 
-### Desarrollo
+### Development
 
-Abre dos terminales en la raíz del proyecto:
+Open two terminals in the project root:
 
 ```bash
-npm run dev   # Frontend en http://localhost:5173
-npm run api   # API en http://localhost:3001
+npm run dev   # Front end at http://localhost:5173
+npm run api   # API at http://localhost:3001
 ```
 
-La dirección de la API está en [`src/config.ts`](./src/config.ts). Si cambias el puerto o alojas la API en otra dirección, actualiza `API_URL`.
+The API address is set in [`src/config.ts`](./src/config.ts). If you change the port or host the API elsewhere, update `API_URL`.
 
 ### Scripts
 
-| Comando | Descripción |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo de Vite con HMR. |
-| `npm run api` | Express con recarga automática (`tsx watch`). |
-| `npm run build` | Comprueba TypeScript y genera la versión de producción en `dist/`. |
-| `npm run preview` | Sirve localmente la compilación de producción. |
-| `npm run lint` | Ejecuta ESLint. |
+| `npm run dev` | Vite development server with HMR. |
+| `npm run api` | Express with auto-reload (`tsx watch`). |
+| `npm run build` | Type-checks and builds for production into `dist/`. |
+| `npm run preview` | Serves the production build locally. |
+| `npm run lint` | Runs ESLint. |
 
-## Rutas del frontend
+## Front-end routes
 
-| Ruta | Página |
+| Route | Page |
 | --- | --- |
-| `/` | Inicio |
-| `/suites` | Suites y habitaciones |
-| `/mendls` | Pastelería Mendl's |
-| `/letter` | Carta del hotel |
+| `/` | Home |
+| `/suites` | Suites and rooms |
+| `/mendls` | Mendl's patisserie |
+| `/letter` | Hotel menu |
 | `/check-in` | Check-in |
-| `/book-now` | Reserva |
+| `/book-now` | Booking |
 
-Cualquier ruta no reconocida vuelve a la página de inicio.
+Any unknown route redirects to the home page.
 
 ## API
 
-La API está en [`api/index.js`](./api/index.js).
+The API lives in [`api/index.js`](./api/index.js).
 
-| Método | Endpoint | Descripción |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/api/rooms` | Lista las habitaciones, ordenadas por precio descendente. |
-| `POST` | `/api/rooms` | Crea una habitación (cuerpo validado). |
-| `PUT` | `/api/rooms/:id` | Actualiza una habitación por su `ObjectId`. |
-| `DELETE` | `/api/rooms/:id` | Elimina una habitación por su `ObjectId`. |
+| `GET` | `/api/rooms` | Lists rooms, sorted by price (highest first). |
+| `POST` | `/api/rooms` | Creates a room (validated body). |
+| `PUT` | `/api/rooms/:id` | Updates a room by its `ObjectId`. |
+| `DELETE` | `/api/rooms/:id` | Deletes a room by its `ObjectId`. |
 
-Ejemplo de respuesta de `GET /api/rooms`:
+Example `GET /api/rooms` response:
 
 ```json
 {
@@ -147,7 +148,7 @@ Ejemplo de respuesta de `GET /api/rooms`:
 }
 ```
 
-Ejemplo de cuerpo para `POST` y `PUT`:
+Example body for `POST` and `PUT`:
 
 ```json
 {
@@ -155,54 +156,54 @@ Ejemplo de cuerpo para `POST` y `PUT`:
   "name": "New Suite",
   "category": "Grand Luxury",
   "price": 500,
-  "description": "Descripción de la habitación.",
+  "description": "Room description.",
   "amenities": ["Private Balcony", "Writing Desk"]
 }
 ```
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 .
 ├── api/
-│   └── index.js             # Servidor Express y CRUD de habitaciones
+│   └── index.js             # Express server and rooms CRUD
 ├── public/
-│   └── Media/               # Imágenes, vídeos y fuentes
+│   └── Media/               # Images, videos and fonts
 ├── src/
-│   ├── components/          # Componentes agrupados por sección
-│   ├── context/             # Estado global del idioma
-│   ├── data/                # Datos locales y opciones de formularios
-│   ├── hooks/               # Hooks de UI, formularios y datos
-│   ├── languages/           # Traducciones EN/ES
-│   ├── pages/               # Páginas asociadas a las rutas
-│   ├── styles/              # Hojas de estilo por sección
-│   ├── App.tsx              # Configuración de rutas
-│   └── main.tsx             # Punto de entrada de React
+│   ├── components/          # Components grouped by section
+│   ├── context/             # Global language state
+│   ├── data/                # Local data and form options
+│   ├── hooks/               # UI, form and data hooks
+│   ├── languages/           # EN/ES translations
+│   ├── pages/               # Pages mapped to routes
+│   ├── styles/              # Stylesheets by section
+│   ├── App.tsx              # Route configuration
+│   └── main.tsx             # React entry point
 ├── index.html
 ├── package.json
 └── vite.config.ts
 ```
 
-## Producción
+## Production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-En el despliegue, configura `MONGODB_URI` como variable de entorno del proveedor y asegúrate de que el frontend pueda acceder a la URL pública de la API.
+When deploying, set `MONGODB_URI` as an environment variable on your provider and make sure the front end can reach the public API URL.
 
-## Próximos pasos
+## Next steps
 
-- Añadir tests automáticos a la API (Vitest + Supertest).
-- Conectar el formulario de reserva a un endpoint propio para guardar las pre-reservas.
+- Add automated API tests (Vitest + Supertest).
+- Connect the booking form to its own endpoint to store pre-bookings.
 
-## Notas de desarrollo
+## Development notes
 
-- Si se modifica el modelo de una habitación, actualiza tanto la validación de [`api/index.js`](./api/index.js) como el tipo y el fallback de [`src/data/rooms.ts`](./src/data/rooms.ts).
-- Si se añade una página, registra su ruta en [`src/App.tsx`](./src/App.tsx) y actualiza la navegación.
-- Los recursos estáticos se sirven desde `public`, por lo que sus rutas se resuelven desde `/Media/...`.
+- If you change the room model, update both the validation in [`api/index.js`](./api/index.js) and the type and fallback in [`src/data/rooms.ts`](./src/data/rooms.ts).
+- If you add a page, register its route in [`src/App.tsx`](./src/App.tsx) and update the navigation.
+- Static assets are served from `public`, so their paths resolve from `/Media/...`.
 
 ---
 
-Desarrollado por **Ana Reyna Pérez Chavarría** · [LinkedIn](https://www.linkedin.com/in/anaperezchavarria/) · [GitHub](https://github.com/arperezch13)
+Built by **Ana Reyna Pérez Chavarría** · [LinkedIn](https://www.linkedin.com/in/anaperezchavarria/) · [GitHub](https://github.com/arperezch13)
