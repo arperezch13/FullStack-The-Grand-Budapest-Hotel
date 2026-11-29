@@ -1,89 +1,116 @@
-# The Grand Budapest Hotel
+ # The Grand Budapest Hotel · Full Stack App
 
-Aplicación web full-stack inspirada en *The Grand Budapest Hotel*. La interfaz permite explorar las habitaciones, consultar servicios del hotel, realizar una pre-reserva, hacer check-in, consultar la carta del hotel y visitar la pastelería Mendl's.
+Aplicación web full stack inspirada en *The Grand Budapest Hotel*: un sitio para explorar las suites, pre-reservar, hacer check-in online, consultar la carta del hotel y visitar la pastelería Mendl's. Nació como web estática en HTML, CSS y JavaScript y la reconstruí como aplicación React + TypeScript conectada a una API REST propia con Node.js, Express y MongoDB Atlas.
 
-El proyecto está compuesto por:
+**[▶ Ver demo](https://full-stack-the-grand-budapest-hotel.vercel.app/)** · [Versión estática original](https://github.com/arperezch13/The-Grand-Budapest-Hotel)
 
-- **Frontend:** React 19, TypeScript, Vite y React Router.
-- **Backend:** Express 5 ejecutado con `tsx`.
-- **Base de datos:** MongoDB Atlas mediante el driver oficial `mongodb`.
-- **Idiomas:** inglés y español, con persistencia de la selección en `localStorage`.
-- **Contenido visual:** imágenes, vídeos, fuentes y otros recursos en `public/Media`.
+## Lo más destacado
 
-## Requisitos
+- **API REST con CRUD completo** (`GET`, `POST`, `PUT`, `DELETE`) sobre MongoDB Atlas, con validación de datos y códigos de error claros (`400` / `404`).
+- **Frontend en React 19 + TypeScript** con componentes reutilizables, hooks propios y rutas con React Router.
+- **Resiliencia:** si la API no responde, la interfaz sigue funcionando con datos locales tipados.
+- **Bilingüe (EN/ES)** con un contexto global de idioma y la elección guardada en `localStorage`.
+- **Responsive** con menú lateral, animaciones de scroll, contador y efecto de escritura.
+- **Despliegue en Vercel**: la API exporta `app` para funcionar como función serverless.
+
+## Stack
+
+| Capa | Tecnologías |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, React Router |
+| Backend | Node.js, Express 5 (ejecutado con `tsx`) |
+| Base de datos | MongoDB Atlas (driver oficial `mongodb`) |
+| Calidad | ESLint, comprobación de tipos con `tsc` en el build |
+| Despliegue | Vercel |
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    U[Usuario] --> F[React + TypeScript<br/>Vite · React Router]
+    F -- fetch /api/rooms --> A[API Express 5]
+    A --> DB[(MongoDB Atlas<br/>GHBudapestRoom.Rooms)]
+    F -. si la API falla .-> L[Datos locales<br/>src/data/rooms.ts]
+```
+
+## Decisiones técnicas
+
+- **Fallback de datos locales.** Las habitaciones existen también en `src/data/rooms.ts`. Si MongoDB o la API fallan, la web no se queda vacía; cuando la API responde, sus datos sustituyen a los locales durante la sesión.
+- **Validación en el servidor.** Antes de guardar, la API comprueba cada campo (`slug` con formato `a-z0-9-`, textos obligatorios, `price` numérico ≥ 0, `amenities` como lista de textos) y **descarta los campos no previstos**, para que no entren datos inesperados en la base de datos.
+- **Errores explícitos.** `PUT` y `DELETE` validan el `ObjectId`: devuelven `400` si no es válido y `404` si la habitación no existe. Cualquier ruta desconocida bajo `/api` devuelve `404`.
+- **Un único modelo de habitación.** El tipo de TypeScript del frontend y la validación de la API describen la misma estructura, así un cambio en el modelo se detecta en el build.
+- **Credenciales fuera del repositorio.** La conexión a MongoDB se lee de variables de entorno (`.env` en local, variables del proveedor en producción).
+
+## Capturas
+
+<table>
+  <tr>
+    <th>Inicio (página completa)</th>
+    <th>Suites</th>
+    <th>Reserva</th>
+    <th>Móvil</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="screenshots/home.png" alt="Página de inicio completa" width="220"></td>
+    <td valign="top"><img src="screenshots/suites.png" alt="Suites y habitaciones" width="220"></td>
+    <td valign="top"><img src="screenshots/book-now.png" alt="Formulario de reserva" width="220"></td>
+    <td valign="top"><img src="screenshots/mobile.png" alt="Versión móvil" width="140"></td>
+  </tr>
+</table>
+
+## Qué aprendí
+
+- Pasar de una web estática a una arquitectura de componentes y separar responsabilidades (páginas, componentes, hooks, datos, traducciones).
+- Diseñar una API REST pensando en quien la consume: respuestas con formato consistente, validación y códigos de estado correctos.
+- Preparar una aplicación para producción: variables de entorno, build tipado y despliegue en Vercel.
+
+---
+
+## Instalación y ejecución en local
+
+### Requisitos
 
 - Node.js compatible con las versiones actuales de Vite y TypeScript.
 - npm.
-- MongoDB Atlas (solo es necesario para cargar las habitaciones desde la API).
+- MongoDB Atlas (solo para cargar las habitaciones desde la API).
 
-## Instalación
-
-Desde la raíz del proyecto:
+### Instalación
 
 ```bash
 npm install --legacy-peer-deps
 ```
 
-Para usar la API local, crea un archivo `.env` en la raíz:
+Copia `.env.example` como `.env` en la raíz y rellena tus datos:
 
 ```env
 MONGODB_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/<opciones>
 PORT=3001
 ```
 
-`MONGODB_URI` es obligatoria para iniciar el servidor. `PORT` es opcional y utiliza `3001` por defecto. El archivo `.env` está excluido de Git mediante `.gitignore`; no publiques credenciales de MongoDB.
+`MONGODB_URI` es obligatoria para iniciar el servidor. `PORT` es opcional (por defecto `3001`). El archivo `.env` está excluido de Git; no publiques credenciales.
 
-La API utiliza:
+La API utiliza la base de datos `GHBudapestRoom` y la colección `Rooms`.
 
-- Base de datos: `GHBudapestRoom`
-- Colección: `Rooms`
+### Desarrollo
 
-## Ejecución en desarrollo
-
-Abre dos terminales desde la raíz del proyecto.
-
-### Frontend
+Abre dos terminales en la raíz del proyecto:
 
 ```bash
-npm run dev
+npm run dev   # Frontend en http://localhost:5173
+npm run api   # API en http://localhost:3001
 ```
 
-Vite mostrará la URL local, normalmente `http://localhost:5173`.
+La dirección de la API está en [`src/config.ts`](./src/config.ts). Si cambias el puerto o alojas la API en otra dirección, actualiza `API_URL`.
 
-### API
-
-```bash
-npm run api
-```
-
-La API estará disponible normalmente en `http://localhost:3001`.
-
-El frontend tiene configurada la dirección de la API en [`src/config.ts`](./src/config.ts). Si cambias el puerto o alojas la API en otra dirección, actualiza `API_URL`.
-
-Si MongoDB no está disponible, la interfaz conserva las habitaciones incluidas en [`src/data/rooms.ts`](./src/data/rooms.ts) como fallback. Cuando la API responde correctamente, las habitaciones recibidas se guardan en memoria durante la sesión y sustituyen a los datos locales.
-
-## Scripts disponibles
+### Scripts
 
 | Comando | Descripción |
 | --- | --- |
-| `npm run dev` | Inicia el servidor de desarrollo de Vite con HMR. |
-| `npm run api` | Inicia Express con recarga automática mediante `tsx watch`. |
+| `npm run dev` | Servidor de desarrollo de Vite con HMR. |
+| `npm run api` | Express con recarga automática (`tsx watch`). |
 | `npm run build` | Comprueba TypeScript y genera la versión de producción en `dist/`. |
 | `npm run preview` | Sirve localmente la compilación de producción. |
-| `npm run lint` | Ejecuta ESLint sobre el proyecto. |
-
-## Funcionalidades
-
-- Página de inicio con hero, vídeo, galería, servicios y personal del hotel.
-- Catálogo de suites y habitaciones con precios, categorías, descripciones y servicios.
-- Formulario de reserva en `/book-now`, con selección de fechas, huéspedes y suite.
-- Flujo de check-in en `/check-in`.
-- Carta interactiva del hotel en `/letter`.
-- Menú de pastelería Mendl's en `/mendls`.
-- Navegación responsive con menú lateral.
-- Cambio de idioma EN/ES persistido con la clave `gbh-lang`.
-- Animaciones de aparición, scroll, contador y efecto de escritura.
-- Fallback automático a datos locales si la API de habitaciones falla.
+| `npm run lint` | Ejecuta ESLint. |
 
 ## Rutas del frontend
 
@@ -100,11 +127,16 @@ Cualquier ruta no reconocida vuelve a la página de inicio.
 
 ## API
 
-La API Express se encuentra en [`api/index.js`](./api/index.js) y expone un CRUD para habitaciones.
+La API está en [`api/index.js`](./api/index.js).
 
-### `GET /api/rooms`
+| Método | Endpoint | Descripción |
+| --- | --- | --- |
+| `GET` | `/api/rooms` | Lista las habitaciones, ordenadas por precio descendente. |
+| `POST` | `/api/rooms` | Crea una habitación (cuerpo validado). |
+| `PUT` | `/api/rooms/:id` | Actualiza una habitación por su `ObjectId`. |
+| `DELETE` | `/api/rooms/:id` | Elimina una habitación por su `ObjectId`. |
 
-Devuelve todas las habitaciones ordenadas por precio descendente:
+Ejemplo de respuesta de `GET /api/rooms`:
 
 ```json
 {
@@ -115,9 +147,7 @@ Devuelve todas las habitaciones ordenadas por precio descendente:
 }
 ```
 
-### `POST /api/rooms`
-
-Crea una habitación. El cuerpo debe contener:
+Ejemplo de cuerpo para `POST` y `PUT`:
 
 ```json
 {
@@ -130,25 +160,7 @@ Crea una habitación. El cuerpo debe contener:
 }
 ```
 
-Validaciones aplicadas:
-
-- `slug`: texto en minúsculas con números y guiones (`a-z`, `0-9`, `-`).
-- `name`, `category` y `description`: textos obligatorios.
-- `price`: número finito igual o mayor que cero.
-- `amenities`: lista de textos.
-- Los campos adicionales se descartan antes de guardar.
-
-### `PUT /api/rooms/:id`
-
-Actualiza una habitación existente usando su `ObjectId` de MongoDB. Recibe el mismo formato validado que `POST`.
-
-### `DELETE /api/rooms/:id`
-
-Elimina una habitación por su `ObjectId`.
-
-Las rutas `PUT` y `DELETE` devuelven `400` si el identificador no es válido y `404` si no existe la habitación. Las rutas inexistentes bajo `/api` devuelven `404`.
-
-## Estructura principal
+## Estructura del proyecto
 
 ```text
 .
@@ -173,34 +185,24 @@ Las rutas `PUT` y `DELETE` devuelven `400` si el identificador no es válido y `
 
 ## Producción
 
-Genera la compilación:
-
 ```bash
 npm run build
-```
-
-El resultado del frontend se genera en `dist/`. Para probarlo localmente:
-
-```bash
 npm run preview
 ```
 
-En un despliegue, configura `MONGODB_URI` como variable de entorno del proveedor y asegúrate de que el frontend pueda acceder a la URL pública de la API. La API exporta `app` para facilitar su integración con plataformas como Vercel, aunque el comando local `npm run api` inicia un servidor Express tradicional.
+En el despliegue, configura `MONGODB_URI` como variable de entorno del proveedor y asegúrate de que el frontend pueda acceder a la URL pública de la API.
 
-## Calidad y validación
+## Próximos pasos
 
-Antes de entregar cambios, ejecuta:
-
-```bash
-npm run lint
-npm run build
-```
-
-No hay un script de pruebas automatizadas definido actualmente en `package.json`.
+- Añadir tests automáticos a la API (Vitest + Supertest).
+- Conectar el formulario de reserva a un endpoint propio para guardar las pre-reservas.
 
 ## Notas de desarrollo
 
-- Mantén las credenciales y los archivos `.env` fuera del control de versiones.
 - Si se modifica el modelo de una habitación, actualiza tanto la validación de [`api/index.js`](./api/index.js) como el tipo y el fallback de [`src/data/rooms.ts`](./src/data/rooms.ts).
-- Si se añade una página, registra su ruta en [`src/App.tsx`](./src/App.tsx) y actualiza la navegación correspondiente.
+- Si se añade una página, registra su ruta en [`src/App.tsx`](./src/App.tsx) y actualiza la navegación.
 - Los recursos estáticos se sirven desde `public`, por lo que sus rutas se resuelven desde `/Media/...`.
+
+---
+
+Desarrollado por **Ana Reyna Pérez Chavarría** · [LinkedIn](https://www.linkedin.com/in/anaperezchavarria/) · [GitHub](https://github.com/arperezch13)
