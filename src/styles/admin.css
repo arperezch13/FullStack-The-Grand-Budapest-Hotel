@@ -1,0 +1,229 @@
+/* Estilos del panel de administración (/admin) */
+
+.admin-page {
+    --c-line: #c9a56a;
+    --c-gold-text: #8a5f12;
+    --c-error: #9b1c2e;
+
+    min-height: 100vh;
+    background: var(--c-cream);
+    color: var(--c-purple);
+    font-family: "TextFont1", sans-serif;
+}
+
+.admin-hero {
+    padding: 10.5rem 1.5rem 4.5rem;
+    background: var(--c-purple);
+    color: var(--c-cream);
+    text-align: center;
+}
+
+.admin-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--c-logo-gold);
+}
+
+.admin-title {
+    margin-top: 0.9rem;
+    font-family: "GrandBudapestFont", serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.admin-lead {
+    max-width: 36rem;
+    margin: 1.2rem auto 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #f3d9e6;
+}
+
+/* Dos columnas en escritorio (lista + formulario); una en móvil */
+.admin-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2rem;
+    align-items: start;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 8rem;
+}
+
+.admin-card {
+    min-width: 0;
+    padding: 2rem 2rem 2.2rem;
+    border-radius: 1.6rem 0 1.6rem 0;
+    background: #fffdf8;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.admin-card__title {
+    margin-bottom: 1.4rem;
+    font-family: "GrandBudapestFont", serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.admin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 1rem;
+    background: #fdf1f6;
+}
+
+.admin-row__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    font-size: 0.82rem;
+}
+
+.admin-row__info strong {
+    font-size: 0.95rem;
+}
+
+.admin-row__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.admin-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.2rem;
+}
+
+.admin-field {
+    display: block;
+}
+
+.admin-field--wide {
+    grid-column: 1 / -1;
+}
+
+.admin-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-gold-text);
+}
+
+.admin-input {
+    display: block;
+    width: 100%;
+    height: 2.9rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fffdf8;
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    font: inherit;
+    font-size: 0.9rem;
+    color: #2a1330;
+}
+
+.admin-input--area {
+    height: auto;
+    padding: 0.8rem 1rem;
+    border-radius: 1.2rem;
+    resize: vertical;
+}
+
+.admin-input:focus-visible,
+.admin-btn:focus-visible {
+    outline: 2px solid var(--c-logo-gold);
+    outline-offset: 2px;
+}
+
+.admin-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+}
+
+.admin-btn {
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c-purple);
+    color: var(--c-logo-gold);
+    font: inherit;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.admin-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.admin-btn--small {
+    padding: 0.55rem 1rem;
+    font-size: 0.58rem;
+}
+
+.admin-btn--ghost {
+    background: transparent;
+    color: var(--c-purple);
+    box-shadow: inset 0 0 0 1px var(--c-purple);
+}
+
+.admin-btn--danger {
+    background: var(--c-error);
+    color: #fff;
+}
+
+.admin-error {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--c-error);
+}
+
+.admin-notice {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: #fde8f0;
+    font-size: 0.85rem;
+}
+
+.admin-empty {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .admin-hero {
+        padding: 9rem 1.2rem 4rem;
+    }
+
+    .admin-card {
+        padding: 1.5rem 1.2rem 1.8rem;
+    }
+
+    .admin-form__grid {
+        grid-template-columns: 1fr;
+    }
+}

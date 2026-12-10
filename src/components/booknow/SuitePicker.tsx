@@ -1,10 +1,10 @@
 /* Filas seleccionables con cada suite. Los datos salen de useRooms (precio) y de las traducciones (nombre y categoría) */
 
-import { roomImages } from '../../data/roomImages'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { BookingState } from '../../hooks/useBooking'
-import { formatPrice } from '../../utils/format'
-import type { Room } from '../../data/rooms'
+import { roomImages } from '@data/roomImages'
+import { useLanguage } from '@hooks/useLanguage'
+import type { BookingState } from '@hooks/useBooking'
+import { formatPrice } from '@utils/format'
+import type { Room } from '@data/rooms'
 
 interface SuitePickerProps {
   booking: BookingState

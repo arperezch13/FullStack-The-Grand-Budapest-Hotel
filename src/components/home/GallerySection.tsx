@@ -2,8 +2,8 @@
 
 import { useRef } from 'react'
 
-import { useGalleryScroll } from '../../hooks/useGalleryScroll'
-import { useLanguage } from '../../hooks/useLanguage'
+import { useGalleryScroll } from '@hooks/useGalleryScroll'
+import { useLanguage } from '@hooks/useLanguage'
 import StaffCards from './StaffCards'
 
 export default function GallerySection() {

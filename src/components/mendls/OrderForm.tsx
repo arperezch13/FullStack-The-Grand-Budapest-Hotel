@@ -3,8 +3,8 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent, RefObject } from 'react'
 
-import { pastries } from '../../data/pastries'
-import { useLanguage } from '../../hooks/useLanguage'
+import { pastries } from '@data/pastries'
+import { useLanguage } from '@hooks/useLanguage'
 
 const DEFAULT_TIME = '16:30'
 

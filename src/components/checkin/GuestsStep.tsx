@@ -2,10 +2,10 @@
 
 import type { ChangeEvent } from 'react'
 
-import { DOC_KEYS } from '../../data/checkinOptions'
-import type { DocKey } from '../../data/checkinOptions'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { CheckinFormState } from '../../hooks/useCheckinForm'
+import { DOC_KEYS } from '@data/checkinOptions'
+import type { DocKey } from '@data/checkinOptions'
+import { useLanguage } from '@hooks/useLanguage'
+import type { CheckinFormState } from '@hooks/useCheckinForm'
 
 export default function GuestsStep({ form }: { form: CheckinFormState }) {
   const { t } = useLanguage()

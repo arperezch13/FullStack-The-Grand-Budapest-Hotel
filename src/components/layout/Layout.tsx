@@ -2,7 +2,7 @@
 
 import { Outlet } from 'react-router-dom'
 
-import { useNavDrawer } from '../../hooks/useNavDrawer'
+import { useNavDrawer } from '@hooks/useNavDrawer'
 import Header from './Header'
 import Drawer from './Drawer'
 import Footer from './Footer'

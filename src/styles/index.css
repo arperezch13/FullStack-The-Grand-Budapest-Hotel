@@ -2,15 +2,15 @@
 
 @font-face {
     font-family: "GrandBudapestFont";
-    src: url("/fonts/ArcherBoldPro.otf") format("opentype");
+    src: url("/Media/Fonts/ArcherBoldPro.otf") format("opentype");
 }
 @font-face {
     font-family: "TextFont0";
-    src: url("/fonts/BeaufortforLOL-Regular.ttf") format("truetype");
+    src: url("/Media/Fonts/BeaufortforLOL-Regular.ttf") format("truetype");
 }
 @font-face {
     font-family: "TextFont1";
-    src: url("/fonts/FuturaCyrillicMedium.ttf") format("truetype");
+    src: url("/Media/Fonts/FuturaCyrillicMedium.ttf") format("truetype");
 }
 
 * {
@@ -23,6 +23,19 @@ html,
 body {
     width: 100%;
     overflow-x: hidden;
+}
+
+/* Fuente base de toda la web: cualquier texto sin fuente propia usa TextFont1 (Futura) y no la del navegador */
+body {
+    font-family: "TextFont1", sans-serif;
+}
+
+/* Los botones y campos de formulario no heredan la fuente por defecto: se les obliga a usar la de la página */
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
     img, video {
@@ -2388,4 +2401,142 @@ button.pill {
     border: 0;
     cursor: pointer;
     font-family: inherit;
+}
+
+/* =====================================================================
+   CARGA DE PÁGINAS (Suspense) Y MENÚ DE SESIÓN
+   ===================================================================== */
+
+/* Pantalla de carga mientras llega el código de una página */
+.page-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 60vh;
+    color: var(--c-purple);
+    font-family: "TextFont1", sans-serif;
+}
+
+.page-loader__key {
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 3px solid var(--c-pink);
+    border-top-color: var(--c-purple);
+    border-radius: 50%;
+    animation: page-loader-spin 0.9s linear infinite;
+}
+
+.page-loader__text {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+@keyframes page-loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Contenedor derecho de la cabecera: idioma + sesión */
+.header-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Opciones de sesión (cabecera y menú lateral) */
+.auth-menu__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--c-purple);
+    color: var(--c-purple);
+    font-family: "TextFont1", sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.auth-menu__link:hover {
+    background: var(--c-purple);
+    color: var(--c-logo-gold);
+}
+
+.auth-menu__link:focus-visible {
+    outline: 2px solid var(--c-logo-gold);
+    outline-offset: 2px;
+}
+
+/* En la cabecera: solo en pantallas anchas (en móvil está en el menú lateral) */
+.auth-menu--header {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-menu--header .auth-menu__hello {
+    display: none;
+    font-family: "TextFont1", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--c-purple);
+}
+
+@media (min-width: 1100px) {
+    .auth-menu--header {
+        display: flex;
+    }
+}
+
+@media (min-width: 1400px) {
+    .auth-menu--header .auth-menu__hello {
+        display: inline;
+    }
+}
+
+/* En el menú lateral: bloque con saludo y botones */
+.auth-menu--drawer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.4rem 1.3rem 0.8rem;
+    padding-top: 0.9rem;
+    border-top: 1px dashed rgba(250, 193, 113, 0.5);
+}
+
+.auth-menu--drawer .auth-menu__hello {
+    flex: 1 1 100%;
+    font-family: "TextFont1", sans-serif;
+    font-size: 0.8rem;
+    color: var(--c-logo-gold);
+}
+
+/* El fondo del menú lateral es oscuro: los botones usan colores claros */
+.auth-menu--drawer .auth-menu__link {
+    box-shadow: inset 0 0 0 1px var(--c-logo-gold);
+    color: var(--c-logo-gold);
+}
+
+.auth-menu--drawer .auth-menu__link:hover {
+    background: var(--c-logo-gold);
+    color: #420d47;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-loader__key {
+        animation-duration: 3s;
+    }
 }

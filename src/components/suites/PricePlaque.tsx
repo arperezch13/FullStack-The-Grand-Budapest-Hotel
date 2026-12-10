@@ -1,7 +1,7 @@
 /* Placa con el precio mínimo y máximo por noche. Los números suben desde 0 hasta su valor (hooks/useCountUp.ts) */
 
-import { useCountUp } from '../../hooks/useCountUp'
-import { useLanguage } from '../../hooks/useLanguage'
+import { useCountUp } from '@hooks/useCountUp'
+import { useLanguage } from '@hooks/useLanguage'
 
 interface PricePlaqueProps {
   minPrice: number

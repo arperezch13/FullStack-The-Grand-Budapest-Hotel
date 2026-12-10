@@ -1,7 +1,7 @@
 /* título y tarjetas giratorias de las habitaciones */
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Room } from '../../data/rooms'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Room } from '@data/rooms'
 import FlipCard from './FlipCard'
 
 interface ServiceSectionProps {

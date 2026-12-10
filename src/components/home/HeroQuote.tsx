@@ -3,8 +3,8 @@
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
 
-import { useHeroScroll } from '../../hooks/useHeroScroll'
-import { useLanguage } from '../../hooks/useLanguage'
+import { useHeroScroll } from '@hooks/useHeroScroll'
+import { useLanguage } from '@hooks/useLanguage'
 
 /* Divide un texto en letras */
 function renderLetters(text: string, keyPrefix: string): ReactNode[] {

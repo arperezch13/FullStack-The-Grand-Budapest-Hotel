@@ -8,10 +8,10 @@ import {
   MIN_MESSAGE_LENGTH,
   REASON_KEYS,
   TITLE_KEYS,
-} from '../../data/letterOptions'
-import type { ReasonKey, TitleKey } from '../../data/letterOptions'
-import { useLanguage } from '../../hooks/useLanguage'
-import { sendLetter } from '../../utils/dispatch'
+} from '@data/letterOptions'
+import type { ReasonKey, TitleKey } from '@data/letterOptions'
+import { useLanguage } from '@hooks/useLanguage'
+import { sendLetter } from '@utils/dispatch'
 import LetterLeftPage from './LetterLeftPage'
 
 /* Datos de una carta enviada */

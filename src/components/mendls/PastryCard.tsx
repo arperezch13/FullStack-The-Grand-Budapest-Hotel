@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Pastry } from '../../data/pastries'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Pastry } from '@data/pastries'
 
 interface PastryCardProps {
   pastry: Pastry

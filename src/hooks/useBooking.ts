@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-import { ALERT_DURATION, GUEST_LIMITS, INITIAL_GUESTS, UNAVAILABLE_OFFSETS } from '../data/bookingOptions'
-import type { GuestType } from '../data/bookingOptions'
-import { addDays, shiftMonth, todayKey } from '../utils/bookingDates'
-import { nightsBetween } from '../utils/format'
-import type { Room } from '../data/rooms'
+import { ALERT_DURATION, GUEST_LIMITS, INITIAL_GUESTS, UNAVAILABLE_OFFSETS } from '@data/bookingOptions'
+import type { GuestType } from '@data/bookingOptions'
+import { addDays, shiftMonth, todayKey } from '@utils/bookingDates'
+import { nightsBetween } from '@utils/format'
+import type { Room } from '@data/rooms'
 
 export function useBooking(rooms: Room[]) {
   // "Hoy" se calcula una sola vez al abrir la página

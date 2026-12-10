@@ -1,9 +1,9 @@
 
 import { useNavigate } from 'react-router-dom'
 
-import { roomImages } from '../../data/roomImages'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Room } from '../../data/rooms'
+import { roomImages } from '@data/roomImages'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Room } from '@data/rooms'
 
 interface FlipCardProps {
   room: Room

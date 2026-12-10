@@ -14,6 +14,20 @@
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
+
+    /* Alias de rutas (deben coincidir con resolve.alias de vite.config.ts) */
+    "paths": {
+      "@components/*": ["./src/components/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@context/*": ["./src/context/*"],
+      "@languages": ["./src/languages/index.ts"],
+      "@languages/*": ["./src/languages/*"],
+      "@data/*": ["./src/data/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@config": ["./src/config.ts"]
+    },
     "jsx": "react-jsx",
 
     /* Linting */

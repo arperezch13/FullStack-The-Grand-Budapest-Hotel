@@ -1,7 +1,7 @@
 /* La carta, wave, título y grid con todos los pasteles */
 
-import { pastries } from '../../data/pastries'
-import { useLanguage } from '../../hooks/useLanguage'
+import { pastries } from '@data/pastries'
+import { useLanguage } from '@hooks/useLanguage'
 import PastryCard from './PastryCard'
 
 interface PastryMenuProps {

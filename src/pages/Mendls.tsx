@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import MendlsHero from '../components/mendls/MendlsHero'
-import OrderForm from '../components/mendls/OrderForm'
-import PackagingSection from '../components/mendls/PackagingSection'
-import PastryMenu from '../components/mendls/PastryMenu'
-import { pastries } from '../data/pastries'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../hooks/useLanguage'
-import { useReveal } from '../hooks/useReveal'
-import '../styles/mendls.css'
+import MendlsHero from '@components/mendls/MendlsHero'
+import OrderForm from '@components/mendls/OrderForm'
+import PackagingSection from '@components/mendls/PackagingSection'
+import PastryMenu from '@components/mendls/PastryMenu'
+import { pastries } from '@data/pastries'
+import { useDocumentTitle } from '@hooks/useDocumentTitle'
+import { useLanguage } from '@hooks/useLanguage'
+import { useReveal } from '@hooks/useReveal'
+import '@styles/mendls.css'
 
 export default function Mendls() {
   const { t } = useLanguage()

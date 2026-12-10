@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { translations } from '../languages'
-import type { Language } from '../languages'
+import { translations } from '@languages'
+import type { Language } from '@languages'
 import { LanguageContext } from './LanguageContext'
 
 const STORAGE_KEY = 'gbh-lang'

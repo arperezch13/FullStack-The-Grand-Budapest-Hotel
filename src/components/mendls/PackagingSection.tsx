@@ -2,7 +2,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 interface PackagingSectionProps {
   /* Formulario de pedido que se muestra al final de la sección. */

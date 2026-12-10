@@ -2,10 +2,10 @@
 
 import type { ChangeEvent } from 'react'
 
-import { MODE_KEYS } from '../../data/checkinOptions'
-import type { ModeKey } from '../../data/checkinOptions'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { CheckinFormState } from '../../hooks/useCheckinForm'
+import { MODE_KEYS } from '@data/checkinOptions'
+import type { ModeKey } from '@data/checkinOptions'
+import { useLanguage } from '@hooks/useLanguage'
+import type { CheckinFormState } from '@hooks/useCheckinForm'
 
 export default function ArrivalStep({ form }: { form: CheckinFormState }) {
   const { t } = useLanguage()

@@ -2,8 +2,8 @@
 
 import { useRef } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
-import { useTypewriter } from '../../hooks/useTypewriter'
+import { useLanguage } from '@hooks/useLanguage'
+import { useTypewriter } from '@hooks/useTypewriter'
 
 // Segundos del vídeo a los que salta cada botón
 const SEEK_TIMES = [0, 16, 26, 41]

@@ -3,11 +3,11 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { bookings } from '../data/bookings'
-import type { Booking } from '../data/bookings'
-import { DEFAULT_TIME, MIN_DOC_LENGTH } from '../data/checkinOptions'
-import type { DocKey, ModeKey } from '../data/checkinOptions'
-import { sendLetter as sendData } from '../utils/dispatch'
+import { bookings } from '@data/bookings'
+import type { Booking } from '@data/bookings'
+import { DEFAULT_TIME, MIN_DOC_LENGTH } from '@data/checkinOptions'
+import type { DocKey, ModeKey } from '@data/checkinOptions'
+import { sendLetter as sendData } from '@utils/dispatch'
 
 /* Reserva encontrada */
 export interface FoundBooking extends Booking {

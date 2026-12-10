@@ -1,6 +1,6 @@
 /* Cabecera de la pastelería y pieza destacada (la famosa caja hexagonal rosa) */
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 export default function MendlsHero() {
   const { t } = useLanguage()

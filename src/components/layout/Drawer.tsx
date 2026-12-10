@@ -2,8 +2,9 @@
 
 import { Link, NavLink } from 'react-router-dom'
 
-import { navItems } from '../../data/navigation'
-import { useLanguage } from '../../hooks/useLanguage'
+import { navItems } from '@data/navigation'
+import { useLanguage } from '@hooks/useLanguage'
+import AuthMenu from './AuthMenu'
 
 interface DrawerProps {
   open: boolean
@@ -74,6 +75,9 @@ export default function Drawer({ open, onClose }: DrawerProps) {
           ))}
         </ul>
       </nav>
+
+      {/* Sesión: iniciar sesión, o saludo + panel + cerrar sesión (también en móvil) */}
+      <AuthMenu variant="drawer" onNavigate={onClose} />
 
       {/* Filigrana decorativa */}
       <div className="drawer-flourish" aria-hidden="true">

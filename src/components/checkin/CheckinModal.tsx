@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 interface CheckinModalProps {
   open: boolean

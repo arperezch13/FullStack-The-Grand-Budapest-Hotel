@@ -2,9 +2,9 @@
 
 import { Link } from 'react-router-dom'
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Room } from '../../data/rooms'
-import { formatAmenities } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Room } from '@data/rooms'
+import { formatAmenities } from '@utils/format'
 
 interface RatesSectionProps {
   rooms: Room[]

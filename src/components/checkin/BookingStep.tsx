@@ -2,9 +2,9 @@
 
 import type { ChangeEvent, KeyboardEvent } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { CheckinFormState } from '../../hooks/useCheckinForm'
-import { formatShortDate } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { CheckinFormState } from '@hooks/useCheckinForm'
+import { formatShortDate } from '@utils/format'
 
 export default function BookingStep({ form }: { form: CheckinFormState }) {
   const { t, lang } = useLanguage()

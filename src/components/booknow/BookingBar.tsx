@@ -1,8 +1,8 @@
 /* Barra de resumen fija en la parte inferior: suite, fechas, huéspedes, total y botón "siguiente" */
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { BookingState } from '../../hooks/useBooking'
-import { formatPrice, formatShortDate, pluralize } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { BookingState } from '@hooks/useBooking'
+import { formatPrice, formatShortDate, pluralize } from '@utils/format'
 
 /** Texto de huéspedes: "2 adults · 1 child · 2 suites". */
 export function guestsText(

@@ -1,9 +1,9 @@
 /* Calendario de dos meses, guía de pasos, leyenda y tarjetas de llegada,salida y total */
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { BookingState } from '../../hooks/useBooking'
-import { shiftMonth } from '../../utils/bookingDates'
-import { formatLongDate, formatPrice, pluralize } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { BookingState } from '@hooks/useBooking'
+import { shiftMonth } from '@utils/bookingDates'
+import { formatLongDate, formatPrice, pluralize } from '@utils/format'
 import CalendarMonth from './CalendarMonth'
 
 export default function DatesSection({ booking }: { booking: BookingState }) {

@@ -1,8 +1,8 @@
 /* Tarjeta de llegada: resumen que se actualiza al escribir (reserva, suite, estancia, llegada, huéspedes) y botón de completar*/
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { CheckinFormState } from '../../hooks/useCheckinForm'
-import { formatShortDate, nightsBetween, pluralize } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { CheckinFormState } from '@hooks/useCheckinForm'
+import { formatShortDate, nightsBetween, pluralize } from '@utils/format'
 
 const EMPTY = '—'
 

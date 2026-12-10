@@ -1,7 +1,7 @@
 /* Acceso al idioma activo y a los textos traducidos */
 
 import { useContext } from 'react'
-import { LanguageContext } from '../context/LanguageContext'
+import { LanguageContext } from '@context/LanguageContext'
 
 export function useLanguage() {
   const context = useContext(LanguageContext)

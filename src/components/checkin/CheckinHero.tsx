@@ -2,7 +2,7 @@
 
 import { Fragment } from 'react'
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 interface CheckinHeroProps {
   done: boolean[] 

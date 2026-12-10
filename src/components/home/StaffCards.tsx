@@ -3,8 +3,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 
-import { useLanguage } from '../../hooks/useLanguage'
-import { useStaffReveal } from '../../hooks/useStaffReveal'
+import { useLanguage } from '@hooks/useLanguage'
+import { useStaffReveal } from '@hooks/useStaffReveal'
 
 export default function StaffCards() {
   const { t } = useLanguage()

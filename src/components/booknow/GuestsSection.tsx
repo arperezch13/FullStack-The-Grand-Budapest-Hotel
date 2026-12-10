@@ -1,9 +1,9 @@
 /* Contadores de adultos, niños y suites. Los botones se desactivan al llegar al mínimo o al máximo de cada contador */
 
-import { GUEST_LIMITS } from '../../data/bookingOptions'
-import type { GuestType } from '../../data/bookingOptions'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { BookingState } from '../../hooks/useBooking'
+import { GUEST_LIMITS } from '@data/bookingOptions'
+import type { GuestType } from '@data/bookingOptions'
+import { useLanguage } from '@hooks/useLanguage'
+import type { BookingState } from '@hooks/useBooking'
 
 export default function GuestsSection({ booking }: { booking: BookingState }) {
   const { t } = useLanguage()

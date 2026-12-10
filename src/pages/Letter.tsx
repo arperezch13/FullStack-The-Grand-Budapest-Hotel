@@ -2,14 +2,14 @@
 
 import { useRef, useState } from 'react'
 
-import LetterForm from '../components/letter/LetterForm'
-import type { SentLetter } from '../components/letter/LetterForm'
-import LetterModal from '../components/letter/LetterModal'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../hooks/useLanguage'
-import { useReveal } from '../hooks/useReveal'
-import { makeDispatchNumber } from '../utils/dispatch'
-import '../styles/letter.css'
+import LetterForm from '@components/letter/LetterForm'
+import type { SentLetter } from '@components/letter/LetterForm'
+import LetterModal from '@components/letter/LetterModal'
+import { useDocumentTitle } from '@hooks/useDocumentTitle'
+import { useLanguage } from '@hooks/useLanguage'
+import { useReveal } from '@hooks/useReveal'
+import { makeDispatchNumber } from '@utils/dispatch'
+import '@styles/letter.css'
 
 // El formulario es alto: aparece en cuanto se ve un 5 %
 const REVEAL_OPTIONS: IntersectionObserverInit = { threshold: 0.05 }

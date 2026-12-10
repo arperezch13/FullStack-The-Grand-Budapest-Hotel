@@ -1,7 +1,7 @@
 /* Listado de las habitaciones */
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Room } from '../../data/rooms'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Room } from '@data/rooms'
 import SuiteRow from './SuiteRow'
 
 interface SuitesListProps {

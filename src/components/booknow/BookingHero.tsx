@@ -1,6 +1,6 @@
 /* Cabecera de la página: título, los tres pasos de la reserva y botón "hotel info" */
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 export default function BookingHero({ onOpenInfo }: { onOpenInfo: () => void }) {
   const { t } = useLanguage()

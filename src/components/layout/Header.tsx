@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 
-import { useHeaderScroll } from '../../hooks/useHeaderScroll'
-import { useLanguage } from '../../hooks/useLanguage'
+import { useHeaderScroll } from '@hooks/useHeaderScroll'
+import { useLanguage } from '@hooks/useLanguage'
+import AuthMenu from './AuthMenu'
 
 interface HeaderProps {
   navOpen: boolean
@@ -38,7 +39,8 @@ export default function Header({ navOpen, onToggleNav }: HeaderProps) {
         <span className="logo-dot" aria-hidden="true"></span>
       </Link>
 
-      {/* Selector de idioma (EN/ES) */}
+      {/* Zona derecha: selector de idioma (EN/ES) y opciones de sesión */}
+      <div className="header-right">
       <div className="lang-switch">
         <button
           type="button"
@@ -56,6 +58,8 @@ export default function Header({ navOpen, onToggleNav }: HeaderProps) {
         >
           {t.common.langEs}
         </button>
+      </div>
+      <AuthMenu variant="header" />
       </div>
     </header>
   )

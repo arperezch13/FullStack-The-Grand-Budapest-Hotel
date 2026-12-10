@@ -1,9 +1,9 @@
 /* Un mes del calendario. El primer mes lleva el botón "anterior" y el segundo el "siguiente"*/
 
-import { useLanguage } from '../../hooks/useLanguage'
-import type { BookingState } from '../../hooks/useBooking'
-import { daysInMonth, makeKey, startOffset } from '../../utils/bookingDates'
-import { formatFullDate, formatMonthName } from '../../utils/format'
+import { useLanguage } from '@hooks/useLanguage'
+import type { BookingState } from '@hooks/useBooking'
+import { daysInMonth, makeKey, startOffset } from '@utils/bookingDates'
+import { formatFullDate, formatMonthName } from '@utils/format'
 
 interface CalendarMonthProps {
   booking: BookingState
@@ -18,8 +18,12 @@ export default function CalendarMonth({ booking, year, month, position }: Calend
   const locale = lang === 'es' ? 'es-ES' : 'en-GB'
   const { checkIn, checkOut } = booking
 
-  // Un botón vacío por cada hueco antes del día 1
-  const blanks = Array.from({ length: startOffset(year, month) }, (_, index) => index)
+  // Un botón vacío por cada hueco antes del día 1.
+  // Cada hueco tiene un id propio y estable (mes + posición) para usarlo como key de React,
+  // en lugar de usar directamente el índice del array.
+  const blanks = Array.from({ length: startOffset(year, month) }, (_, position) => ({
+    id: `blank-${year}-${month}-${position}`,
+  }))
   const days = Array.from({ length: daysInMonth(year, month) }, (_, index) => index + 1)
 
   return (
@@ -57,9 +61,9 @@ export default function CalendarMonth({ booking, year, month, position }: Calend
       </div>
 
       <div className="cal__grid">
-        {blanks.map((index) => (
+        {blanks.map((blank) => (
           <button
-            key={`blank-${index}`}
+            key={blank.id}
             className="cal__day cal__day--empty"
             type="button"
             disabled

@@ -1,6 +1,6 @@
 /* Cabecera de la página de suites: título, texto de presentación y placa con los precios */
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 import PricePlaque from './PricePlaque'
 
 interface SuitesHeroProps {

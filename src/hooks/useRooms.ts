@@ -2,12 +2,18 @@
 
 import { useEffect, useState } from 'react'
 
-import { API_URL } from '../config'
-import { rooms as localRooms } from '../data/rooms'
-import type { Room } from '../data/rooms'
+import { API_URL } from '@config'
+import { rooms as localRooms } from '@data/rooms'
+import type { Room } from '@data/rooms'
 
 // Cache de las habitaciones obtenidas de la API. Se mantiene mientras dura la sesión (no se recarga al cambiar de página).
 let cache: Room[] | null = null
+
+// Vacía la caché: lo usa el panel de administración tras crear, editar o borrar,
+// para que el resto de la web vuelva a pedir las habitaciones actualizadas.
+export function clearRoomsCache() {
+  cache = null
+}
 
 // Función de tipo para comprobar si un valor es una habitación
 function isRoom(value: unknown): value is Room {

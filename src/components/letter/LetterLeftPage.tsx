@@ -1,6 +1,6 @@
 /* Página izquierda de la carta (solo lectura): escudo, título, cita de M. Gustave, datos postales y posdata */
 
-import { useLanguage } from '../../hooks/useLanguage'
+import { useLanguage } from '@hooks/useLanguage'
 
 export default function LetterLeftPage() {
   const { t } = useLanguage()

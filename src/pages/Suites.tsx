@@ -2,14 +2,14 @@
 
 import { useRef } from 'react'
 
-import RatesSection from '../components/suites/RatesSection'
-import SuitesHero from '../components/suites/SuitesHero'
-import SuitesList from '../components/suites/SuitesList'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { useLanguage } from '../hooks/useLanguage'
-import { useReveal } from '../hooks/useReveal'
-import { useRooms } from '../hooks/useRooms'
-import '../styles/suites.css'
+import RatesSection from '@components/suites/RatesSection'
+import SuitesHero from '@components/suites/SuitesHero'
+import SuitesList from '@components/suites/SuitesList'
+import { useDocumentTitle } from '@hooks/useDocumentTitle'
+import { useLanguage } from '@hooks/useLanguage'
+import { useReveal } from '@hooks/useReveal'
+import { useRooms } from '@hooks/useRooms'
+import '@styles/suites.css'
 
 export default function Suites() {
   const { t } = useLanguage()

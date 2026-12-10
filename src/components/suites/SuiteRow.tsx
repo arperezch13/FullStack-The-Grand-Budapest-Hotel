@@ -2,10 +2,10 @@
 
 import { Link } from 'react-router-dom'
 
-import { roomImages } from '../../data/roomImages'
-import { useLanguage } from '../../hooks/useLanguage'
-import type { Room } from '../../data/rooms'
-import { formatAmenities, toRoman } from '../../utils/format'
+import { roomImages } from '@data/roomImages'
+import { useLanguage } from '@hooks/useLanguage'
+import type { Room } from '@data/rooms'
+import { formatAmenities, toRoman } from '@utils/format'
 
 interface SuiteRowProps {
   room: Room
