@@ -1,5 +1,5 @@
 /* Rutas de /api/rooms. router.route() agrupa los métodos que comparten la misma ruta.
-   Leer (GET) es público; crear, modificar y borrar exigen sesión iniciada (requireAuth). */
+   Leer (GET) es público, crear, modificar y borrar exigen sesión iniciada (requireAuth). */
 
 import { Router } from 'express';
 import { createRoom, deleteRoom, getRooms, updateRoom } from '../controllers/rooms.js';

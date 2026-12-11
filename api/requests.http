@@ -1,7 +1,7 @@
 ### =====================================================================
 ### Peticiones de la API de The Grand Budapest Hotel
-### Para probarlas en VS Code instala la extensión "REST Client" (humao.rest-client)
-### y pulsa "Send Request" encima de cada petición.
+### Para probarlas en VS Code se instala la extensión "REST Client" (humao.rest-client)
+### pulsa "Send Request" encima de cada petición.
 ###
 ### Orden recomendado: 1) login  →  2) /me  →  3) rooms (GET, POST, PUT, DELETE)
 ### =====================================================================
