@@ -10,6 +10,7 @@ import { useRooms } from '@hooks/useRooms'
 
 export default function Home() {
   const { t } = useLanguage()
+  // useRooms devuelve las habitaciones de la API o, si falla, las locales de respaldo: la portada nunca se queda vacía
   const { rooms } = useRooms()
   useDocumentTitle(t.home.title)
 

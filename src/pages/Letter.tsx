@@ -18,6 +18,7 @@ export default function Letter() {
   const { t } = useLanguage()
   const pageRef = useRef<HTMLDivElement>(null)
 
+  // La carta enviada se guarda para construir el mensaje del modal; modalOpen controla si el modal está visible
   const [sent, setSent] = useState<SentLetter | null>(null)
   const [dispatchNumber, setDispatchNumber] = useState('1932-GH')
   const [modalOpen, setModalOpen] = useState(false)
@@ -35,6 +36,7 @@ export default function Letter() {
   // Texto de agradecimiento en el idioma activo
   const modalMessage = sent
     ? (sent.sealedCopy ? t.letter.modalTextCopy : t.letter.modalTextNoCopy)
+        // Los textos traducidos tienen marcadores ({title}, {name}, {suite}) que se sustituyen por los datos de la carta
         .replace('{title}', t.letter.titles[sent.title])
         .replace('{name}', sent.name)
         .replace('{suite}', sent.suite)

@@ -12,6 +12,7 @@ interface CheckinHeroProps {
 export default function CheckinHero({ done, current }: CheckinHeroProps) {
   const { t } = useLanguage()
   const { checkin } = t
+  // Los pasos se pintan con un Fragment para poder meter la línea separadora entre ellos sin añadir un <div> extra
   const labels = [checkin.stepBooking, checkin.stepArrival, checkin.stepGuests]
 
   return (
@@ -24,6 +25,7 @@ export default function CheckinHero({ done, current }: CheckinHeroProps) {
 
           <ol className="checkin-steps" id="checkinSteps" aria-label={checkin.progressLabel}>
             {labels.map((label, index) => {
+              // El paso actual es el primero sin completar
               const isCurrent = index === current && !done[index]
               const classes = [
                 'checkin-steps__item',

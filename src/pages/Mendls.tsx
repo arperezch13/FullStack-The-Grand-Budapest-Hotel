@@ -16,6 +16,7 @@ export default function Mendls() {
   const { t } = useLanguage()
   const pageRef = useRef<HTMLDivElement>(null)
   const guestInputRef = useRef<HTMLInputElement>(null)
+  // useRef guarda el temporizador sin provocar renderizados; hay que cancelarlo al salir de la página
   const focusTimer = useRef<number>(0)
   const [selectedPastry, setSelectedPastry] = useState(pastries[0].slug)
 
@@ -29,6 +30,8 @@ export default function Mendls() {
   const handleOrder = (slug: string) => {
     setSelectedPastry(slug)
     window.clearTimeout(focusTimer.current)
+    // Se espera a que termine el scroll suave (unos 650 ms) antes de dar el foco al campo;
+    // preventScroll evita que el navegador salte de golpe
     focusTimer.current = window.setTimeout(() => {
       guestInputRef.current?.focus({ preventScroll: true })
     }, 650)

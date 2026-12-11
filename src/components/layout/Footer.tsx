@@ -3,10 +3,13 @@ import { useLanguage } from '@hooks/useLanguage'
 export default function Footer() {
   const { t } = useLanguage()
 
+  // Pie de página común a todas las páginas (lo monta Layout).
+  // Los enlaces de redes sociales y de privacidad son marcadores (#) porque es un proyecto de ejemplo
   return (
     <footer>
       <div className="footer-background flex-column">
         <div className="footer-container">
+          {/* Insignia de la Sociedad (las mismas llaves cruzadas que el menú lateral) */}
           <div className="footer-logo">
             <img src="/Media/BL_2_.webp" alt={t.footer.logoAlt} />
           </div>
@@ -69,6 +72,7 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* La parte en negrita va en un <span> para darle un estilo propio desde el CSS */}
         <div className="footer-signature italic">
           <p>
             {t.footer.managedBefore}

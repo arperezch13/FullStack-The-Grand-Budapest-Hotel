@@ -1,6 +1,9 @@
 /* Estilos de la página de acceso del personal (/login), con la paleta del resto de la web */
 
 .auth-page {
+    /* Columna: el cuerpo ocupa el hueco que sobra y la onda queda siempre pegada al footer */
+    display: flex;
+    flex-direction: column;
     --c-line: #c9a56a;
     --c-gold-text: #8a5f12;
     --c-error: #9b1c2e;
@@ -44,8 +47,11 @@
 
 .auth-body {
     display: flex;
+    flex: 1;
+    /* La tarjeta mantiene su altura natural en vez de estirarse hasta la onda */
+    align-items: flex-start;
     justify-content: center;
-    padding: 0 1.5rem 8rem;
+    padding: 0 1.5rem 4rem;
 }
 
 /* Tarjeta del formulario, con la misma esquina recortada que las tarjetas del check-in */
@@ -139,7 +145,24 @@
     outline-offset: 3px;
 }
 
+/* Onda inferior: el fondo del contenedor es el color del footer (rosa) y la forma se dibuja con el color de la página (crema) */
+.auth-wave {
+    background: var(--c-pink);
+    line-height: 0;
+}
+
+.auth-wave svg {
+    display: block;
+    width: 100%;
+    height: 6.9rem;
+    background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+}
+
 @media (max-width: 600px) {
+    .auth-wave svg {
+        height: 4.5rem;
+    }
+
     .auth-hero {
         padding: 9rem 1.2rem 4rem;
     }

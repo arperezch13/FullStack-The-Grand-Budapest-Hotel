@@ -8,6 +8,8 @@ import { useLanguage } from '@hooks/useLanguage'
 
 /* Divide un texto en letras */
 function renderLetters(text: string, keyPrefix: string): ReactNode[] {
+  // Cada letra va en su propio <span> para poder iluminarla una a una con el scroll (useHeroScroll).
+  // Aquí usar la posición como parte de la key es seguro: el texto es fijo y nunca se reordena ni se filtra
   return Array.from(text).map((character, index) =>
     character === ' ' ? (
       ' '
@@ -25,6 +27,7 @@ export default function HeroQuote() {
   const titleRef = useRef<HTMLHeadingElement>(null)
 
   const { quoteBefore, quoteHighlight, quoteAfter } = t.home
+  // El tercer parámetro cambia con el idioma: obliga a volver a buscar las letras del texto nuevo
   useHeroScroll(sectionRef, titleRef, quoteBefore + quoteHighlight + quoteAfter)
 
   return (

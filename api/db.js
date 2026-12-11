@@ -1,6 +1,6 @@
 /* Conexión a MongoDB Atlas con Mongoose.
   La conexión se guarda en una variable global para reutilizarla: en Vercel (serverless)
-   el código puede ejecutarse muchas veces y no queremos abrir una conexión nueva en cada petición. */
+   el código puede ejecutarse muchas veces y no se abre una conexión nueva en cada petición. */
 
 import dns from 'node:dns';
 import mongoose from 'mongoose';

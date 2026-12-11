@@ -15,6 +15,7 @@ export default function FlipCard({ room, index }: FlipCardProps) {
   const { t } = useLanguage()
   const navigate = useNavigate()
 
+  // Las imágenes no vienen de la API: se buscan por slug en un archivo local
   const images = roomImages[room.slug]
   // Texto traducido (si no existe traducción se usa el de la propia habitación)
   const text = t.rooms[room.slug]
@@ -23,6 +24,7 @@ export default function FlipCard({ room, index }: FlipCardProps) {
   const description = text?.description ?? room.description
   const amenities = text?.amenities ?? room.amenities
 
+  // Alterna el lado del texto (odd/even) para que las tarjetas se vean en zigzag
   const parity = index % 2 === 0 ? 'odd' : 'even'
 
   return (
@@ -51,6 +53,7 @@ export default function FlipCard({ room, index }: FlipCardProps) {
           <p>
             {t.home.amenitiesLabel} {amenities.join(', ')}.
           </p>
+          {/* Lleva a la página de reserva con la suite ya elegida mediante el parámetro ?suite= (lo lee useBooking) */}
           <button
             className="book-btn"
             type="button"

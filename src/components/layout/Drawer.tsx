@@ -12,6 +12,8 @@ interface DrawerProps {
 }
 
 export default function Drawer({ open, onClose }: DrawerProps) {
+  // setLang guarda el idioma en el contexto y en localStorage, así se recuerda al volver.
+  // El <aside> lleva aria-hidden={!open}: cerrado, queda oculto para los lectores de pantalla
   const { t, lang, setLang } = useLanguage()
 
   return (
@@ -55,6 +57,7 @@ export default function Drawer({ open, onClose }: DrawerProps) {
       </div>
 
       {/* Lista de navegación principal */}
+      {/* NavLink añade solo la clase "active" al enlace de la página actual; onClick={onClose} cierra el menú al navegar */}
       <nav>
         <ul id="primary-navigation" className="drawer-menu">
           {navItems.map((item) => (

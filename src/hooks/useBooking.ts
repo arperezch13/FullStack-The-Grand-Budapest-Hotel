@@ -11,9 +11,12 @@ import type { Room } from '@data/rooms'
 
 export function useBooking(rooms: Room[]) {
   // "Hoy" se calcula una sola vez al abrir la página
+  // Se guarda en un estado para que "hoy" no cambie entre renderizados (por ejemplo, si el reloj pasa de medianoche mientras se reserva)
   const [today] = useState(todayKey)
 
   // Días sin disponibilidad 
+  // Las fechas ocupadas son de ejemplo: se calculan a partir de hoy para que el calendario siempre tenga huecos de muestra.
+  // Set permite comprobar si un día está ocupado de forma instantánea
   const unavailable = useMemo(() => new Set(UNAVAILABLE_OFFSETS.map((offset) => addDays(today, offset))), [today])
 
   // Mes visible (el calendario muestra este mes y el siguiente)
@@ -27,6 +30,7 @@ export function useBooking(rooms: Room[]) {
   const [checkOut, setCheckOut] = useState<string | null>(null)
   const [hoverKey, setHoverKey] = useState<string | null>(null)
   const [rangeAlert, setRangeAlert] = useState(false)
+  // useRef guarda el temporizador del aviso sin provocar renderizados; así se puede cancelar si salta otro aviso
   const alertTimer = useRef<number>(0)
 
   // Suite elegida: si llegas desde Suites & Tariffs ya viene marcada
@@ -46,6 +50,7 @@ export function useBooking(rooms: Room[]) {
   const isPast = (key: string) => key < today
 
   // Comprueba si hay noches ocupadas entre dos fechas (no incluye la llegada ni la salida)
+  // No se permite una estancia que "salte por encima" de noches ocupadas, por eso se revisan las fechas intermedias
   const hasUnavailableNight = (from: string, to: string) => {
     for (let current = addDays(from, 1); current < to; current = addDays(current, 1)) {
       if (isUnavailable(current)) return true
@@ -92,6 +97,7 @@ export function useBooking(rooms: Room[]) {
   // Datos calculados
   const suite = rooms.find((room) => room.slug === suiteSlug) ?? null
   const nights = checkIn && checkOut ? nightsBetween(checkIn, checkOut) : 0
+  // Total = noches × precio × número de suites
   const total = suite ? nights * suite.price * guests.suites : 0
   const isCurrentMonth = view.year === Number(today.slice(0, 4)) && view.month === Number(today.slice(5, 7)) - 1
 

@@ -15,6 +15,7 @@ interface CalendarMonthProps {
 export default function CalendarMonth({ booking, year, month, position }: CalendarMonthProps) {
   const { t, lang } = useLanguage()
   const { booknow } = t
+  // Idioma para formatear fechas y nombres de mes con Intl
   const locale = lang === 'es' ? 'es-ES' : 'en-GB'
   const { checkIn, checkOut } = booking
 
@@ -54,6 +55,7 @@ export default function CalendarMonth({ booking, year, month, position }: Calend
         )}
       </div>
 
+      {/* aria-hidden: los nombres de los días son decorativos; cada botón ya lleva su fecha completa en aria-label */}
       <div className="cal__weekdays" aria-hidden="true">
         {booknow.weekdays.map((day) => (
           <span key={day}>{day}</span>
@@ -73,12 +75,14 @@ export default function CalendarMonth({ booking, year, month, position }: Calend
         ))}
 
         {days.map((day) => {
+          // La clave "AAAA-MM-DD" identifica cada día de forma única: sirve de key de React y para comparar fechas como texto
           const key = makeKey(year, month, day)
           const past = booking.isPast(key)
           const off = !past && booking.isUnavailable(key)
           const isStart = key === checkIn
           const isEnd = key === checkOut
 
+          // Clases CSS según el estado del día: pasado, ocupado, hoy, llegada, salida, dentro del rango o vista previa
           const classes = [
             'cal__day',
             past ? 'cal__day--past' : '',

@@ -44,6 +44,8 @@ export default function LetterForm({ onSent }: LetterFormProps) {
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
 
+  // Referencias a los campos: solo sirven para llevar el foco al primer error al enviar.
+  // Lo que el usuario escribe se lee del estado (campos controlados), no de estas referencias
   const nameRef = useRef<HTMLInputElement>(null)
   const suiteRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
@@ -57,6 +59,7 @@ export default function LetterForm({ onSent }: LetterFormProps) {
       year: 'numeric',
     }).format(new Date())
     return `${letter.place}, ${formatted}`
+  // useMemo: la fecha solo se vuelve a formatear cuando cambia el idioma, no con cada tecla que se pulsa
   }, [lang, letter.place])
 
   // Quita el error de un campo cuando el usuario escribe en él
@@ -65,6 +68,7 @@ export default function LetterForm({ onSent }: LetterFormProps) {
   }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    // preventDefault evita que el navegador recargue la página al enviar: el envío lo gestiona React
     event.preventDefault()
 
     // Validación: nombre y residencia deben tener al menos 2 caracteres, mensaje al menos 10
@@ -75,6 +79,7 @@ export default function LetterForm({ onSent }: LetterFormProps) {
     }
     setErrors(found)
 
+    // El foco va al primer campo con error: así quien usa teclado o lector de pantalla sabe qué corregir
     if (found.name) return nameRef.current?.focus()
     if (found.suite) return suiteRef.current?.focus()
     if (found.message) return messageRef.current?.focus()
@@ -102,6 +107,7 @@ export default function LetterForm({ onSent }: LetterFormProps) {
     }
   }
 
+  // El texto del botón informa del estado: enviando, error (reintentar) o normal
   const sendLabel = sending ? letter.sealing : failed ? letter.tryAgain : letter.send
 
   return (
@@ -194,6 +200,7 @@ export default function LetterForm({ onSent }: LetterFormProps) {
           </div>
         </div>
 
+        {/* Los motivos son botones de radio (solo se puede elegir uno), estilizados como etiquetas desde el CSS */}
         <fieldset className="letter-reasons">
           <legend className="field__label">{letter.reasonLegend}</legend>
           <div className="letter-reasons__list">

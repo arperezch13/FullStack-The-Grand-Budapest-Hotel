@@ -26,6 +26,7 @@ export default function GuestsSection({ booking }: { booking: BookingState }) {
 
         <div className="guests">
           {rows.map((row) => {
+            // Los botones − y + se desactivan al llegar al mínimo o máximo (GUEST_LIMITS), por eso no hace falta validar después
             const value = booking.guests[row.type]
             const { min, max } = GUEST_LIMITS[row.type]
 

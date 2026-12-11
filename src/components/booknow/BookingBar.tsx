@@ -2,18 +2,7 @@
 
 import { useLanguage } from '@hooks/useLanguage'
 import type { BookingState } from '@hooks/useBooking'
-import { formatPrice, formatShortDate, pluralize } from '@utils/format'
-
-/** Texto de huéspedes: "2 adults · 1 child · 2 suites". */
-export function guestsText(
-  guests: BookingState['guests'],
-  units: Record<'adult' | 'adults' | 'child' | 'children' | 'suite' | 'suites', string>,
-): string {
-  const parts = [pluralize(guests.adults, units.adult, units.adults)]
-  if (guests.children > 0) parts.push(pluralize(guests.children, units.child, units.children))
-  if (guests.suites > 1) parts.push(`${guests.suites} ${units.suites}`)
-  return parts.join(' · ')
-}
+import { formatPrice, formatShortDate, guestsText, pluralize } from '@utils/format'
 
 interface BookingBarProps {
   booking: BookingState
@@ -38,6 +27,7 @@ export default function BookingBar({ booking, onNext }: BookingBarProps) {
   // Total: muestra el precio por noche
   let totalLabel = booknow.total
   let totalValue = '—'
+  // Con fechas y suite se enseña el total; solo con suite, el precio por noche; sin suite, un guion
   if (nights > 0 && suite) {
     totalValue = formatPrice(booking.total, locale)
   } else if (suite) {
@@ -47,6 +37,7 @@ export default function BookingBar({ booking, onNext }: BookingBarProps) {
 
   return (
     <div className="booking-bar-wrap">
+      {/* aria-live="polite": al cambiar el resumen, el lector de pantalla lo anuncia */}
       <div className="booking-bar" aria-live="polite">
         <div className="booking-bar__info">
           <p className="booking-bar__suite">{suite ? (t.rooms[suite.slug]?.name ?? suite.name) : booknow.barChooseSuite}</p>

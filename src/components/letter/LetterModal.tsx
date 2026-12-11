@@ -23,6 +23,7 @@ export default function LetterModal({ open, dispatchNumber, message, onClose }: 
     if (!dialog) return
 
     if (open && !dialog.open) {
+      // showModal() abre el <dialog> nativo (fondo oscuro, foco atrapado, cierra con Escape); else = plan B para navegadores antiguos
       if (typeof dialog.showModal === 'function') dialog.showModal()
       else dialog.setAttribute('open', '')
     } else if (!open && dialog.open) {
@@ -42,6 +43,7 @@ export default function LetterModal({ open, dispatchNumber, message, onClose }: 
       }}
     >
       <div className="letter-modal__box">
+        {/* Sello decorativo: aria-hidden para que el lector de pantalla no lea la "G" */}
         <div className="letter-modal__seal" aria-hidden="true">
           G
         </div>

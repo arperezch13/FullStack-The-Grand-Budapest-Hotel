@@ -109,6 +109,17 @@ export default function Login() {
           </button>
         </form>
       </section>
+
+      {/* Onda del color del fondo (crema) que enlaza con el rosa del footer.
+          aria-hidden: es solo decoración. preserveAspectRatio="none" estira la forma a todo el ancho */}
+      <div className="auth-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path
+            fill="#fdf6ee"
+            d="M0,32L30,48C60,64,120,96,180,122.7C240,149,300,171,360,181.3C420,192,480,192,540,160C600,128,660,64,720,69.3C780,75,840,149,900,197.3C960,245,1020,267,1080,245.3C1140,224,1200,160,1260,128C1320,96,1380,96,1410,96L1440,96L1440,0L0,0Z"
+          ></path>
+        </svg>
+      </div>
     </div>
   )
 }

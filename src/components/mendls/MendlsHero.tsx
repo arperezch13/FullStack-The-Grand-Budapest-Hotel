@@ -8,6 +8,7 @@ export default function MendlsHero() {
 
   return (
     <section className="mendls-hero">
+      {/* La clase "reveal" hace que el bloque aparezca con animación al verse (lo gestiona useReveal desde la página) */}
       <div className="mendls-hero__head reveal">
         <h1 className="mendls-hero__title">{mendls.heroTitle}</h1>
         <p className="mendls-hero__lead">{mendls.heroLead}</p>
@@ -25,6 +26,7 @@ export default function MendlsHero() {
             {mendls.featureTitleAfter}
           </h2>
           <p className="feature__text">{mendls.featureText}</p>
+          {/* Enlace ancla (#carta): baja hasta la sección con ese id sin recargar la página */}
           <a className="mendls-btn mendls-btn--gold" href="#carta">
             {mendls.featureButton}
           </a>

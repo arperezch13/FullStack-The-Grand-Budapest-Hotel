@@ -9,10 +9,12 @@ import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
 
 export default function Layout() {
+  // El estado abierto/cerrado del menú vive aquí porque lo comparten el Header (botón) y el Drawer (panel)
   const { open, toggle, close } = useNavDrawer()
 
   return (
     <>
+      {/* Componente sin dibujo: solo sube el scroll al principio cada vez que cambia la ruta */}
       <ScrollToTop />
       <Header navOpen={open} onToggleNav={toggle} />
       <Drawer open={open} onClose={close} />
@@ -21,6 +23,7 @@ export default function Layout() {
       <div className="nav-backdrop" aria-hidden="true" onClick={close} />
 
       <main>
+        {/* Outlet pinta aquí la página de la ruta actual; Header, Drawer y Footer se mantienen siempre */}
         <Outlet />
       </main>
 

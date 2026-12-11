@@ -11,6 +11,7 @@ interface PackagingSectionProps {
 
 export default function PackagingSection({ children }: PackagingSectionProps) {
   const { t } = useLanguage()
+  // "children": el formulario de pedido llega desde la página y se pinta al final de esta sección
   const { mendls } = t
 
   return (
@@ -19,6 +20,7 @@ export default function PackagingSection({ children }: PackagingSectionProps) {
         <h2 className="mendls-title">{mendls.packTitle}</h2>
       </div>
 
+      {/* Los pasos salen de las traducciones. La variable CSS --i retrasa la animación de cada paso para que entren escalonados */}
       <ol className="wrap-steps">
         {mendls.packSteps.map((step, index) => (
           <li key={step.title} className="wrap-step reveal" style={{ '--i': index } as CSSProperties}>

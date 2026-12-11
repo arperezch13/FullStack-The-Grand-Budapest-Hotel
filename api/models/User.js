@@ -1,4 +1,4 @@
-/* Modelo de usuario (personal del hotel). Guarda el HASH de la contraseña, nunca la contraseña en claro. */
+/* Modelo de usuario (personal del hotel). Guarda el HASH de la contraseña. */
 
 import mongoose from 'mongoose';
 

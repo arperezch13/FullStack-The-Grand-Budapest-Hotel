@@ -17,6 +17,7 @@ export default function CheckinModal({ open, code, message, onClose }: CheckinMo
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   // Sincroniza el estado de React con el <dialog> del navegador
+  // showModal() abre el <dialog> nativo (fondo oscuro, foco atrapado, cierra con Escape); la rama else es el plan B para navegadores antiguos
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return

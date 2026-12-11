@@ -11,6 +11,7 @@ export default function StaffCards() {
   const { concierge, brigade, bakery } = t.home.staff
   const containerRef = useRef<HTMLDivElement>(null)
 
+  // Muestra las tarjetas con animación al verse. Si el usuario reduce el movimiento o JS falla, se ven siempre
   useStaffReveal(containerRef)
 
   return (

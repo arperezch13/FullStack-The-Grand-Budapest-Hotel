@@ -5,9 +5,9 @@ import type { ChangeEvent } from 'react'
 import { DOC_KEYS } from '@data/checkinOptions'
 import type { DocKey } from '@data/checkinOptions'
 import { useLanguage } from '@hooks/useLanguage'
-import type { CheckinFormState } from '@hooks/useCheckinForm'
+import type { CheckinFormState, FieldRef } from '@hooks/useCheckinForm'
 
-export default function GuestsStep({ form }: { form: CheckinFormState }) {
+export default function GuestsStep({ form, docRef, rulesRef }: { form: CheckinFormState; docRef: FieldRef; rulesRef: FieldRef }) {
   const { t } = useLanguage()
   const { checkin } = t
 
@@ -18,6 +18,7 @@ export default function GuestsStep({ form }: { form: CheckinFormState }) {
       </div>
       <div className="step__card">
         <h2 className="step__title">{checkin.guestsTitle}</h2>
+        {/* Tipo y número de documento: campos controlados. El número se valida al enviar (longitud mínima MIN_DOC_LENGTH) */}
         <div className="step__grid">
           <div className="field">
             <label className="field__label" htmlFor="docType">
@@ -49,7 +50,7 @@ export default function GuestsStep({ form }: { form: CheckinFormState }) {
               type="text"
               placeholder="XX 000000"
               autoComplete="off"
-              ref={form.refs.doc}
+              ref={docRef}
               value={form.docNumber}
               aria-invalid={form.errors.doc}
               onChange={(event: ChangeEvent<HTMLInputElement>) => {
@@ -63,6 +64,7 @@ export default function GuestsStep({ form }: { form: CheckinFormState }) {
             </p>
           </div>
 
+          {/* Peticiones especiales: opcional, con un máximo de 160 caracteres (maxLength) */}
           <div className="field field--wide">
             <label className="field__label" htmlFor="requests">
               {checkin.requests}
@@ -85,7 +87,7 @@ export default function GuestsStep({ form }: { form: CheckinFormState }) {
             type="checkbox"
             id="rules"
             name="rules"
-            ref={form.refs.rules}
+            ref={rulesRef}
             checked={form.rules}
             onChange={(event: ChangeEvent<HTMLInputElement>) => {
               form.setRules(event.target.checked)
@@ -94,6 +96,7 @@ export default function GuestsStep({ form }: { form: CheckinFormState }) {
           />
           <span>{checkin.rules}</span>
         </label>
+        {/* Aceptar las normas es obligatorio: si no se marca, handleSubmit no envía y lleva el foco a la casilla */}
         <p className="field__error" id="rulesError" hidden={!form.errors.rules}>
           {checkin.rulesError}
         </p>

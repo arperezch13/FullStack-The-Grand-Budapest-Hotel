@@ -1,7 +1,6 @@
 /* Crea (o actualiza) los 3 usuarios de la app en la base de datos a la que apunte MONGODB_URI.
    Uso:  npm run seed:users
-   Las contraseñas NO están en el código: se leen de SEED_PASSWORD_1, _2 y _3 del archivo .env.
-   Es seguro ejecutarlo varias veces: si el email ya existe se actualiza (upsert), no se duplica. */
+   Las contraseñas NO están en el código: se leen de SEED_PASSWORD_1, _2 y _3 del archivo .env. */
 
 import dotenv from 'dotenv';
 dotenv.config(); // carga .env (MONGODB_URI y las contraseñas)

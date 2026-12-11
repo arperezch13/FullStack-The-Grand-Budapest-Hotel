@@ -25,6 +25,7 @@ export default function ServiceSection({ rooms }: ServiceSectionProps) {
       </div>
 
       <div className="service__content">
+        {/* Una tarjeta giratoria por habitación. key = slug (identificador único y estable) */}
         <div className="service__card">
           {rooms.map((room, index) => (
             <FlipCard key={room.slug} room={room} index={index} />

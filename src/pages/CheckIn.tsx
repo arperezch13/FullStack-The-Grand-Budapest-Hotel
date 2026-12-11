@@ -32,7 +32,7 @@ export default function CheckIn() {
   useReveal(pageRef, null, REVEAL_OPTIONS)
 
   // Check-in completado: guarda los datos, genera el código y abre la ventana
-  const form = useCheckinForm((info) => {
+  const { form, bookingFieldRef, dateRef, timeRef, docRef, rulesRef } = useCheckinForm((info) => {
     setCompleted(info)
     setCode(makeCheckinCode())
     setModalOpen(true)
@@ -61,9 +61,9 @@ export default function CheckIn() {
             form.handleSubmit valida esos valores y los envía; los refs solo se usan para dar foco al error. */}
         <form className="checkin-layout" id="checkinForm" noValidate onSubmit={form.handleSubmit}>
           <div className="checkin-steps-col">
-            <BookingStep form={form} />
-            <ArrivalStep form={form} />
-            <GuestsStep form={form} />
+            <BookingStep form={form} bookingRef={bookingFieldRef} />
+            <ArrivalStep form={form} dateRef={dateRef} timeRef={timeRef} />
+            <GuestsStep form={form} docRef={docRef} rulesRef={rulesRef} />
           </div>
           <ArrivalCard form={form} />
         </form>

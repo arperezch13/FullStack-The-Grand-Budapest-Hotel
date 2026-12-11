@@ -2,6 +2,7 @@
 
 /* Genera un número de despacho aleatorio */
 export function makeDispatchNumber(): string {
+  // Se omiten las letras I, O y Q para que no se confundan con 1 y 0
   const letters = 'ABCDEFGHJKLMNPRSTUVWXYZ'
   const pick = () => letters[Math.floor(Math.random() * letters.length)]
   const digits = String(Math.floor(Math.random() * 900) + 100)

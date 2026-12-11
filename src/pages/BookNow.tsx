@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 
-import BookingBar, { guestsText } from '@components/booknow/BookingBar'
+import BookingBar from '@components/booknow/BookingBar'
 import BookingHero from '@components/booknow/BookingHero'
 import BookingModal from '@components/booknow/BookingModal'
 import type { ModalContent } from '@components/booknow/BookingModal'
@@ -14,7 +14,7 @@ import { useDocumentTitle } from '@hooks/useDocumentTitle'
 import { useLanguage } from '@hooks/useLanguage'
 import { useReveal } from '@hooks/useReveal'
 import { useRooms } from '@hooks/useRooms'
-import { formatLongDate, formatPrice, pluralize } from '@utils/format'
+import { formatLongDate, formatPrice, guestsText, pluralize } from '@utils/format'
 import '@styles/booknow.css'
 
 // Los bloques aparecen un poco antes que en otras páginas
@@ -23,8 +23,12 @@ const REVEAL_OPTIONS: IntersectionObserverInit = { threshold: 0.08, rootMargin: 
 export default function BookNow() {
   const { t, lang } = useLanguage()
   const { rooms } = useRooms()
+  // Todo el estado de la reserva vive en un único hook y se reparte a los componentes hijos:
+  // calendario, suites, huéspedes y barra de resumen comparten los mismos datos
   const booking = useBooking(rooms)
   const pageRef = useRef<HTMLDivElement>(null)
+  // Un único modal sirve para dos cosas (info del hotel y resumen de la estancia): su contenido decide cuál;
+  // null significa cerrado
   const [modal, setModal] = useState<ModalContent | null>(null)
   const { booknow } = t
   const locale = lang === 'es' ? 'es-ES' : 'en-GB'
@@ -44,6 +48,8 @@ export default function BookNow() {
   // Botón "Siguiente, Extras": resumen de la estancia 
   const openSummary = () => {
     const { checkIn, checkOut, suite, nights } = booking
+    // Salvaguarda: el botón ya está desactivado sin datos completos, pero se comprueba igualmente
+    // (y así TypeScript sabe que a partir de aquí no son null)
     if (!checkIn || !checkOut || !suite) return
 
     setModal({

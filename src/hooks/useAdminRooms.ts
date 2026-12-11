@@ -16,16 +16,19 @@ export interface AdminRoom extends Room {
 /* Datos que se envían al crear o editar (sin _id) */
 export type RoomPayload = Omit<Room, 'id'>
 
+// Lee las habitaciones (GET público, no necesita token)
+const fetchRooms = () => apiFetch<{ data: AdminRoom[] }>('/api/rooms')
+
 export function useAdminRooms() {
   const { token, logout } = useAuth()
   const [rooms, setRooms] = useState<AdminRoom[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<ApiError | null>(null)
 
-  // Lee las habitaciones (GET público, no necesita token)
+  // Recarga la lista tras crear, editar o borrar
   const load = useCallback(async () => {
     try {
-      const response = await apiFetch<{ data: AdminRoom[] }>('/api/rooms')
+      const response = await fetchRooms()
       setRooms(response.data)
       setLoadError(null)
     } catch (error) {
@@ -35,9 +38,23 @@ export function useAdminRooms() {
     }
   }, [])
 
+  // Carga inicial. El estado se actualiza dentro de los callbacks de la promesa (no de forma síncrona en el efecto)
   useEffect(() => {
-    void load()
-  }, [load])
+    let cancelled = false
+    fetchRooms()
+      .then((response) => {
+        if (!cancelled) setRooms(response.data)
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) setLoadError(error instanceof ApiError ? error : new ApiError(-1, 'unknown'))
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   // Ejecuta una operación protegida. Devuelve null si fue bien o el error si falló.
   const run = async (operation: () => Promise<unknown>): Promise<ApiError | null> => {

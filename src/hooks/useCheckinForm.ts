@@ -1,7 +1,7 @@
 /* Estado y lógica del formulario de check-in online */
 
 import { useRef, useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, RefObject } from 'react'
 
 import { bookings } from '@data/bookings'
 import type { Booking } from '@data/bookings'
@@ -47,13 +47,12 @@ export function useCheckinForm(onCompleted: (info: CompletedCheckin) => void) {
   const [failed, setFailed] = useState(false)
 
   // Referencias para llevar el foco al primer campo con error
-  const refs = {
-    booking: useRef<HTMLInputElement>(null),
-    date: useRef<HTMLInputElement>(null),
-    time: useRef<HTMLInputElement>(null),
-    doc: useRef<HTMLInputElement>(null),
-    rules: useRef<HTMLInputElement>(null),
-  }
+  // (cada una por separado: así se pasan como prop a su campo sin acceder a un objeto lleno de refs al pintar)
+  const bookingFieldRef = useRef<HTMLInputElement>(null)
+  const dateRef = useRef<HTMLInputElement>(null)
+  const timeRef = useRef<HTMLInputElement>(null)
+  const docRef = useRef<HTMLInputElement>(null)
+  const rulesRef = useRef<HTMLInputElement>(null)
 
   // Pasos del encabezado: completados y actual
   const done = [
@@ -133,11 +132,11 @@ export function useCheckinForm(onCompleted: (info: CompletedCheckin) => void) {
     setBookingError(bad.booking)
     setErrors({ date: bad.date, time: bad.time, doc: bad.doc, rules: bad.rules })
 
-    if (bad.booking) return refs.booking.current?.focus()
-    if (bad.date) return refs.date.current?.focus()
-    if (bad.time) return refs.time.current?.focus()
-    if (bad.doc) return refs.doc.current?.focus()
-    if (bad.rules) return refs.rules.current?.focus()
+    if (bad.booking) return bookingFieldRef.current?.focus()
+    if (bad.date) return dateRef.current?.focus()
+    if (bad.time) return timeRef.current?.focus()
+    if (bad.doc) return docRef.current?.focus()
+    if (bad.rules) return rulesRef.current?.focus()
     if (!booking) return
 
     const completed: CompletedCheckin = {
@@ -164,7 +163,9 @@ export function useCheckinForm(onCompleted: (info: CompletedCheckin) => void) {
     }
   }
 
-  return {
+  // El estado del formulario y las referencias a los campos se devuelven por separado:
+  // las referencias (useRef) solo sirven para dar foco en los eventos, no para pintar la pantalla.
+  const form = {
     // valores
     bookingRef,
     lastName,
@@ -180,7 +181,6 @@ export function useCheckinForm(onCompleted: (info: CompletedCheckin) => void) {
     errors,
     sending,
     failed,
-    refs,
     steps: { done, current: currentStep },
     // acciones
     changeBookingRef,
@@ -196,7 +196,10 @@ export function useCheckinForm(onCompleted: (info: CompletedCheckin) => void) {
     clearError,
     handleSubmit,
   }
+
+  return { form, bookingFieldRef, dateRef, timeRef, docRef, rulesRef }
 }
 
 /* Tipo del objeto que devuelve el hook */
-export type CheckinFormState = ReturnType<typeof useCheckinForm>
+export type CheckinFormState = ReturnType<typeof useCheckinForm>['form']
+export type FieldRef = RefObject<HTMLInputElement | null>

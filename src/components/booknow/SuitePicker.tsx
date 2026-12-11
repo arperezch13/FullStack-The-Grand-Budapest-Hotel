@@ -29,7 +29,10 @@ export default function SuitePicker({ booking, rooms }: SuitePickerProps) {
           <legend className="sr-only">{booknow.suiteLegend}</legend>
 
           {rooms.map((room) => {
+            // El nombre y la categoría salen de las traducciones (según el idioma) y el precio de la API.
+            // Si falta la traducción se usa el dato original de la habitación
             const text = t.rooms[room.slug]
+            // Radio controlado: está marcada la suite que coincide con la guardada en el estado de la reserva
             const selected = booking.suite?.slug === room.slug
 
             return (

@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 // El token caduca a las 8 horas: pasado ese tiempo hay que volver a iniciar sesión
 export const TOKEN_EXPIRES_IN = '8h';
 
-// El secreto sirve para firmar y verificar los tokens. Si falta, se avisa con un error claro
+// El secreto sirve para firmar y verificar los tokens. Si falta, se avisa con un error 
 export function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
@@ -16,6 +16,6 @@ export function getJwtSecret() {
   return secret;
 }
 
-// Crea un token con el id y el rol del usuario (nunca se mete la contraseña dentro)
+// Crea un token con el id y el rol del usuario 
 export const signToken = (user) =>
   jwt.sign({ id: user._id, role: user.role }, getJwtSecret(), { expiresIn: TOKEN_EXPIRES_IN });

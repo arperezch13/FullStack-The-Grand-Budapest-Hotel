@@ -42,6 +42,7 @@ export function formatShortDate(key: string, locale: string): string {
 export function nightsBetween(from: string, to: string): number {
   const [y1, m1, d1] = from.split('-').map(Number)
   const [y2, m2, d2] = to.split('-').map(Number)
+  // Se divide entre los milisegundos de un día (86400000). Math.round absorbe cualquier diferencia de milisegundos
   return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000)
 }
 
@@ -55,6 +56,7 @@ export function formatLongDate(key: string, locale: string): string {
   const [year, month, day] = key.split('-').map(Number)
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' })
     .format(new Date(Date.UTC(year, month - 1, day)))
+    // Algunos idiomas añaden un punto a la abreviatura ("vie."): se quita para un formato uniforme
     .replace('.', '')
   return `${weekday}, ${formatShortDate(key, locale)} ${year}`
 }
@@ -82,4 +84,16 @@ export function formatFullDate(key: string, locale: string): string {
 /* Precio con separador de miles y símbolo: 1300 = "1,300 €" / "1300 €". */
 export function formatPrice(amount: number, locale: string): string {
   return `${amount.toLocaleString(locale)} €`
+}
+
+/* Texto de huéspedes: "2 adults · 1 child · 2 suites". Los niños y las suites extra solo aparecen si los hay */
+export function guestsText(
+  guests: { adults: number; children: number; suites: number },
+  units: Record<'adult' | 'adults' | 'child' | 'children' | 'suite' | 'suites', string>,
+): string {
+  // Siempre hay al menos un adulto
+  const parts = [pluralize(guests.adults, units.adult, units.adults)]
+  if (guests.children > 0) parts.push(pluralize(guests.children, units.child, units.children))
+  if (guests.suites > 1) parts.push(`${guests.suites} ${units.suites}`)
+  return parts.join(' · ')
 }

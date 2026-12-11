@@ -15,6 +15,7 @@ interface PastryCardProps {
 
 export default function PastryCard({ pastry, index, onOrder }: PastryCardProps) {
   const { t } = useLanguage()
+  // Textos del pastel en el idioma activo. Si faltara la traducción no se pinta la tarjeta (evita errores por datos incompletos)
   const text = t.mendls.pastries[pastry.slug]
   if (!text) return null
 
@@ -37,6 +38,7 @@ export default function PastryCard({ pastry, index, onOrder }: PastryCardProps) 
         ))}
       </ul>
       <span className="pastry__rule pastry__rule--end" aria-hidden="true"></span>
+      {/* Enlace ancla a #orden: antes de bajar, onOrder preselecciona este pastel en el formulario */}
       <a className="pastry__order" href="#orden" onClick={() => onOrder(pastry.slug)}>
         <i className="ri-shopping-bag-3-line"></i> {t.mendls.orderLink}
       </a>

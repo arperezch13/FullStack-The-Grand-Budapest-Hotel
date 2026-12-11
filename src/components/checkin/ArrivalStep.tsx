@@ -5,9 +5,9 @@ import type { ChangeEvent } from 'react'
 import { MODE_KEYS } from '@data/checkinOptions'
 import type { ModeKey } from '@data/checkinOptions'
 import { useLanguage } from '@hooks/useLanguage'
-import type { CheckinFormState } from '@hooks/useCheckinForm'
+import type { CheckinFormState, FieldRef } from '@hooks/useCheckinForm'
 
-export default function ArrivalStep({ form }: { form: CheckinFormState }) {
+export default function ArrivalStep({ form, dateRef, timeRef }: { form: CheckinFormState; dateRef: FieldRef; timeRef: FieldRef }) {
   const { t } = useLanguage()
   const { checkin } = t
 
@@ -20,6 +20,7 @@ export default function ArrivalStep({ form }: { form: CheckinFormState }) {
       <div className="step__card">
         <h2 className="step__title">{checkin.arrivalTitle}</h2>
 
+        {/* Medio de llegada: botones de radio controlados (checked + onChange); solo se puede elegir uno */}
         <fieldset className="modes">
           <legend className="sr-only">{checkin.arrivalLegend}</legend>
           {MODE_KEYS.map((key: ModeKey) => (
@@ -40,6 +41,8 @@ export default function ArrivalStep({ form }: { form: CheckinFormState }) {
           ))}
         </fieldset>
 
+        {/* El campo de fecha solo admite días entre la llegada y la salida de la reserva (atributos min y max),
+            así no se puede hacer el check-in fuera de la estancia */}
         <div className="step__grid step__grid--top">
           <div className={`field${form.errors.date ? ' is-invalid' : ''}`}>
             <label className="field__label" htmlFor="arrivalDate">
@@ -50,7 +53,7 @@ export default function ArrivalStep({ form }: { form: CheckinFormState }) {
               id="arrivalDate"
               name="date"
               type="date"
-              ref={form.refs.date}
+              ref={dateRef}
               value={form.date}
               min={form.booking?.checkIn}
               max={form.booking?.checkOut}
@@ -74,7 +77,7 @@ export default function ArrivalStep({ form }: { form: CheckinFormState }) {
               id="arrivalTime"
               name="time"
               type="time"
-              ref={form.refs.time}
+              ref={timeRef}
               value={form.time}
               aria-invalid={form.errors.time}
               onChange={(event: ChangeEvent<HTMLInputElement>) => {

@@ -18,6 +18,7 @@ export default function SuitesList({ rooms }: SuitesListProps) {
         <h2 className="suites-title">{t.suites.listTitle}</h2>
       </div>
 
+      {/* key = slug: es único y estable (a diferencia de la posición en la lista). El index solo se usa para numerar las suites */}
       <div className="suites-list__rows">
         {rooms.map((room, index) => (
           <SuiteRow key={room.slug} room={room} index={index} />

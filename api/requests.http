@@ -1,0 +1,143 @@
+### =====================================================================
+### Peticiones de la API de The Grand Budapest Hotel
+### Para probarlas en VS Code instala la extensión "REST Client" (humao.rest-client)
+### y pulsa "Send Request" encima de cada petición.
+###
+### Orden recomendado: 1) login  →  2) /me  →  3) rooms (GET, POST, PUT, DELETE)
+### =====================================================================
+
+### --- Variables ---------------------------------------------------------
+# Cambia @host por la URL de Vercel para probar la web publicada
+@host = http://localhost:3001
+# Usuario de prueba (las contraseñas están en la memoria de la entrega)
+@email = gustave@grandbudapest.com
+@password = COBTRASEÑA
+# El token y el id se rellenan solos con las respuestas de login y de crear habitación
+@token = {{login.response.body.token}}
+@roomId = {{createRoom.response.body.insertedId}}
+
+
+### =====================================================================
+### 1. AUTENTICACIÓN
+### =====================================================================
+
+### Login correcto → 200 con { token, user } (el token caduca en 8 horas)
+# @name login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Login con contraseña incorrecta → 401 "Email o contraseña incorrectos"
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "contraseña-incorrecta"
+}
+
+### Login sin datos → 400
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{}
+
+### Usuario actual a partir del token → 200 con { user }
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Usuario actual SIN token → 401 "Token no proporcionado"
+GET {{host}}/api/auth/me
+
+
+### =====================================================================
+### 2. HABITACIONES (GET es público; POST, PUT y DELETE exigen token)
+### =====================================================================
+
+### Listar habitaciones (público) → 200 { success, recurso, total, data }
+GET {{host}}/api/rooms
+
+### Crear habitación (protegida) → 201 con insertedId (se guarda para PUT y DELETE)
+# @name createRoom
+POST {{host}}/api/rooms
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "slug": "suite-de-prueba",
+  "name": "Suite de prueba",
+  "category": "Grand Luxury",
+  "price": 500,
+  "description": "Habitación creada desde requests.http.",
+  "amenities": ["Balcón privado", "Escritorio"]
+}
+
+### Modificar habitación (protegida) → 200 con la habitación actualizada
+PUT {{host}}/api/rooms/{{roomId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "slug": "suite-de-prueba",
+  "name": "Suite de prueba (editada)",
+  "category": "Grand Luxury",
+  "price": 550,
+  "description": "Habitación modificada desde requests.http.",
+  "amenities": ["Balcón privado", "Escritorio", "Champán"]
+}
+
+### Borrar habitación (protegida) → 200 (borra la que se creó arriba)
+DELETE {{host}}/api/rooms/{{roomId}}
+Authorization: Bearer {{token}}
+
+
+### =====================================================================
+### 3. ERRORES ESPERADOS (para comprobar que la API responde bien)
+### =====================================================================
+
+### Crear sin token → 401 "Token no proporcionado"
+POST {{host}}/api/rooms
+Content-Type: application/json
+
+{ "slug": "x", "name": "x", "category": "x", "price": 1, "description": "x" }
+
+### Crear con token falso → 401 "Token inválido o caducado"
+POST {{host}}/api/rooms
+Content-Type: application/json
+Authorization: Bearer token-inventado
+
+{ "slug": "x", "name": "x", "category": "x", "price": 1, "description": "x" }
+
+### Crear con datos que no cumplen el schema (slug mal, precio negativo) → 400
+POST {{host}}/api/rooms
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "slug": "Slug Inválido",
+  "name": "Prueba",
+  "category": "Prueba",
+  "price": -5,
+  "description": "El precio no puede ser negativo"
+}
+
+### Modificar con id inválido → 400 "ID inválido"
+PUT {{host}}/api/rooms/abc
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "price": 100 }
+
+### Modificar un id que no existe → 404 "Habitación no encontrada"
+PUT {{host}}/api/rooms/000000000000000000000000
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "price": 100 }
+
+### Ruta que no existe → 404 "Ruta no encontrada"
+GET {{host}}/api/ruta-inexistente

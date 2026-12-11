@@ -10,6 +10,7 @@ interface PricePlaqueProps {
 
 export default function PricePlaque({ minPrice, maxPrice }: PricePlaqueProps) {
   const { t } = useLanguage()
+  // Los precios se animan de 0 hasta su valor real (respetando "reducir movimiento")
   const min = useCountUp(minPrice)
   const max = useCountUp(maxPrice)
 

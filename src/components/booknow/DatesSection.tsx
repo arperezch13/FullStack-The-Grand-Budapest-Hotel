@@ -13,12 +13,14 @@ export default function DatesSection({ booking }: { booking: BookingState }) {
   const locale = lang === 'es' ? 'es-ES' : 'en-GB'
   const { checkIn, checkOut, suite, nights, guests } = booking
 
+  // El calendario enseña dos meses seguidos: el actual y el siguiente
   const next = shiftMonth(booking.view.year, booking.view.month, 1)
 
   // Total de la tarjeta dorada
   let totalText = '—'
   let totalNote = booknow.chooseDatesAndSuite
 
+  // Texto de la tarjeta de total según lo elegido: fechas + suite, solo suite, o solo fechas
   if (nights > 0 && suite) {
     totalText = formatPrice(booking.total, locale)
     totalNote =
@@ -57,6 +59,7 @@ export default function DatesSection({ booking }: { booking: BookingState }) {
         </p>
 
         <div className="cal">
+          {/* Al sacar el ratón del calendario se borra la vista previa del rango */}
           <div className="cal__months" onMouseLeave={() => booking.setHoverKey(null)}>
             <CalendarMonth booking={booking} year={booking.view.year} month={booking.view.month} position={0} />
             <CalendarMonth booking={booking} year={next.year} month={next.month} position={1} />

@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 const SHRINK_AFTER = 40
 
 export function useHeaderScroll() {
+  // Estado inicial calculado al montar: si se recarga la página ya bajada, la cabecera nace encogida
   const [scrolled, setScrolled] = useState(() => window.scrollY > SHRINK_AFTER)
 
   useEffect(() => {

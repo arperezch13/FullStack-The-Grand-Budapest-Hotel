@@ -23,6 +23,7 @@ interface BookingModalProps {
 
 export default function BookingModal({ content, onClose }: BookingModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  // El modal está abierto cuando hay contenido; null significa cerrado
   const open = content !== null
 
   useEffect(() => {
@@ -30,6 +31,8 @@ export default function BookingModal({ content, onClose }: BookingModalProps) {
     if (!dialog) return
 
     if (open && !dialog.open) {
+      // showModal() abre el <dialog> nativo con fondo oscuro, foco atrapado y cierre con Escape.
+      // La rama else es el plan B para navegadores antiguos
       if (typeof dialog.showModal === 'function') dialog.showModal()
       else dialog.setAttribute('open', '')
     } else if (!open && dialog.open) {
@@ -37,6 +40,8 @@ export default function BookingModal({ content, onClose }: BookingModalProps) {
     }
   }, [open])
 
+  // El <dialog> avisa con onClose también cuando se cierra con Escape, por eso se sincroniza con el estado del padre.
+  // Pulsar fuera de la caja (sobre el propio dialog) también lo cierra
   return (
     <dialog
       className="booking-modal"

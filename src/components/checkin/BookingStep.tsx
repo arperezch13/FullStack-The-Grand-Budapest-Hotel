@@ -3,10 +3,10 @@
 import type { ChangeEvent, KeyboardEvent } from 'react'
 
 import { useLanguage } from '@hooks/useLanguage'
-import type { CheckinFormState } from '@hooks/useCheckinForm'
+import type { CheckinFormState, FieldRef } from '@hooks/useCheckinForm'
 import { formatShortDate } from '@utils/format'
 
-export default function BookingStep({ form }: { form: CheckinFormState }) {
+export default function BookingStep({ form, bookingRef }: { form: CheckinFormState; bookingRef: FieldRef }) {
   const { t, lang } = useLanguage()
   const { checkin } = t
   const locale = lang === 'es' ? 'es-ES' : 'en-GB'
@@ -35,6 +35,8 @@ export default function BookingStep({ form }: { form: CheckinFormState }) {
       </div>
       <div className="step__card">
         <h2 className="step__title">{checkin.bookingTitle}</h2>
+        {/* Campos controlados: value viene del estado del hook y onChange lo actualiza.
+            Si se cambia la referencia o el apellido, la reserva encontrada deja de valer (changeBookingRef/changeLastName) */}
         <div className="step__grid">
           <div className="field">
             <label className="field__label" htmlFor="bookingRef">
@@ -47,7 +49,7 @@ export default function BookingStep({ form }: { form: CheckinFormState }) {
               type="text"
               placeholder="GBH-1932-48"
               autoComplete="off"
-              ref={form.refs.booking}
+              ref={bookingRef}
               value={form.bookingRef}
               onChange={(event: ChangeEvent<HTMLInputElement>) => form.changeBookingRef(event.target.value)}
               onKeyDown={searchOnEnter}
@@ -75,6 +77,7 @@ export default function BookingStep({ form }: { form: CheckinFormState }) {
         <p className="field__error" id="bookingError" hidden={!form.bookingError}>
           {checkin.bookingError}
         </p>
+        {/* hidden={!form.booking}: el mensaje solo se ve cuando se ha encontrado la reserva */}
         <p className="booking-found" id="bookingFound" hidden={!form.booking}>
           {foundMessage}
         </p>

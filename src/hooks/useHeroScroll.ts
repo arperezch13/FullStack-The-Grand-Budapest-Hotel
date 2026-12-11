@@ -3,6 +3,8 @@
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 
+// El efecto avanza en 12 "pasos" en lugar de reaccionar a cada píxel de scroll:
+// así se tocan menos veces las clases CSS y la animación va más fluida.
 const STEPS = 12
 
 export function useHeroScroll(
@@ -22,6 +24,8 @@ export function useHeroScroll(
     letters.forEach((letter) => letter.classList.remove('is-active'))
     glimmers?.classList.remove('is-highlighted')
 
+    // Medidas guardadas en variables: leer offsetTop/offsetHeight obliga al navegador a recalcular el diseño,
+    // así que solo se leen al montar y al cambiar el tamaño de la ventana, no en cada scroll.
     let heroStart = section.offsetTop
     let heroScrollRange = 1
     let activeLetters = 0
@@ -36,9 +40,11 @@ export function useHeroScroll(
 
     const update = () => {
       frameId = null
+      // progress: 0 = aún no se llegó al hero, 1 = ya se recorrió todo el tramo (se limita a ese rango)
       const progress = Math.min(Math.max((window.scrollY - heroStart) / heroScrollRange, 0), 1)
       const step = Math.round(progress * STEPS)
 
+      // Solo se tocan las letras cuando cambia de paso, no en cada fotograma
       if (step !== lastStep) {
         const next = Math.ceil((step / STEPS) * letters.length)
 
@@ -52,6 +58,7 @@ export function useHeroScroll(
         lastStep = step
       }
 
+      // La palabra "glimmers" empieza a brillar casi al principio del scroll (8 %)
       const shouldHighlight = progress >= 0.08
       if (glimmers && shouldHighlight !== highlighted) {
         glimmers.classList.toggle('is-highlighted', shouldHighlight)
@@ -59,6 +66,8 @@ export function useHeroScroll(
       }
     }
 
+    // requestAnimationFrame: el evento scroll se dispara muchas veces por fotograma;
+    // aquí se agrupa todo para actualizar como máximo una vez por fotograma
     const schedule = () => {
       if (frameId === null) frameId = window.requestAnimationFrame(update)
     }
@@ -68,6 +77,7 @@ export function useHeroScroll(
       schedule()
     }
 
+    // passive: true avisa al navegador de que no se bloqueará el scroll con preventDefault(), así no se ralentiza
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', onResize)
     updateMetrics()
@@ -78,5 +88,6 @@ export function useHeroScroll(
       window.removeEventListener('resize', onResize)
       if (frameId !== null) window.cancelAnimationFrame(frameId)
     }
+  // contentKey cambia con el idioma: las letras se regeneran con el texto nuevo y hay que volver a buscarlas
   }, [sectionRef, titleRef, contentKey])
 }

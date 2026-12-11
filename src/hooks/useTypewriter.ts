@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 
 export function useTypewriter(fullText: string, typingSpeed = 150, startDelay = 500) {
   // Guardamos también el texto al que pertenece el contador, para reiniciar si cambia
+  // Se guarda a la vez el texto y cuántas letras se han escrito: si el texto cambia (otro idioma),
+  // el contador antiguo ya no vale y se empieza de cero sin necesitar un setState dentro del efecto
   const [progress, setProgress] = useState({ text: fullText, length: 0 })
 
   useEffect(() => {
@@ -24,5 +26,6 @@ export function useTypewriter(fullText: string, typingSpeed = 150, startDelay = 
     return () => window.clearTimeout(timer)
   }, [fullText, typingSpeed, startDelay])
 
+  // Si el texto cambió y el efecto aún no reinició, se devuelve vacío en vez de un trozo del texto anterior
   return progress.text === fullText ? fullText.slice(0, progress.length) : ''
 }

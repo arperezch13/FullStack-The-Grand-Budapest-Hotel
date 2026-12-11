@@ -6,6 +6,7 @@ import type { ChangeEvent, FormEvent, RefObject } from 'react'
 import { pastries } from '@data/pastries'
 import { useLanguage } from '@hooks/useLanguage'
 
+// Hora de la merienda que se propone por defecto
 const DEFAULT_TIME = '16:30'
 
 interface OrderFormProps {
@@ -36,6 +37,7 @@ export default function OrderForm({ selectedPastry, onSelectPastry, guestInputRe
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
+    // No hay servidor detrás: se guarda lo pedido solo para construir el mensaje de confirmación
     setSent({ guest: guest.trim(), pastry: selectedPastry, time })
 
     // Vacía el formulario (el pastel elegido se mantiene)
@@ -48,6 +50,8 @@ export default function OrderForm({ selectedPastry, onSelectPastry, guestInputRe
   // Mensaje de confirmación en el idioma activo
   const statusMessage = sent
     ? form.status
+        // Los textos traducidos llevan marcadores ({guest}, {pastry}, {time}) que se sustituyen por los datos reales.
+        // Si no se escribió nombre se usa uno por defecto
         .replace('{guest}', sent.guest || form.defaultGuest)
         .replace('{pastry}', t.mendls.pastries[sent.pastry]?.name ?? sent.pastry)
         .replace('{time}', sent.time)
@@ -126,6 +130,7 @@ export default function OrderForm({ selectedPastry, onSelectPastry, guestInputRe
       <button className="mendls-btn mendls-btn--purple order__submit" type="submit">
         <i className="ri-send-plane-2-line"></i> {form.submit}
       </button>
+      {/* aria-live="polite": el lector de pantalla lee la confirmación cuando aparece, sin interrumpir lo que estaba leyendo */}
       <p className="order__status" role="status" aria-live="polite">
         {statusMessage}
       </p>

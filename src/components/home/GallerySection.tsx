@@ -10,6 +10,8 @@ export default function GallerySection() {
   const { t } = useLanguage()
   const { gallery } = t.home
 
+  // Referencias a los elementos que anima el scroll. useGalleryScroll modifica sus estilos directamente:
+  // es más fluido que pasar por el estado de React en cada evento de scroll
   const sectionRef = useRef<HTMLElement>(null)
   const blockRef = useRef<HTMLDivElement>(null)
   const leftRef = useRef<HTMLDivElement>(null)
@@ -18,6 +20,7 @@ export default function GallerySection() {
 
   useGalleryScroll(
     { section: sectionRef, block: blockRef, left: leftRef, right: rightRef, text: textRef },
+    // Este texto hace de "clave": cambia con el idioma y el hook recalcula las medidas (el texto central cambia de ancho)
     gallery.staffBefore + gallery.staffAfter,
   )
 

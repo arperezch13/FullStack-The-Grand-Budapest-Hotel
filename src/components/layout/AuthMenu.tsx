@@ -53,9 +53,12 @@ export default function AuthMenu({ variant, onNavigate }: AuthMenuProps) {
       {user ? (
         <>
           <span className="auth-menu__hello">{menu.greeting.replace('{name}', firstName)}</span>
-          <Link className="auth-menu__link" to="/admin" onClick={onNavigate}>
-            <i className="ri-dashboard-line" aria-hidden="true"></i> {menu.panel}
-          </Link>
+          {/* El enlace al panel se oculta si ya se está en él: llevaría al mismo sitio */}
+          {pathname !== '/admin' && (
+            <Link className="auth-menu__link" to="/admin" onClick={onNavigate}>
+              <i className="ri-dashboard-line" aria-hidden="true"></i> {menu.panel}
+            </Link>
+          )}
           <button className="auth-menu__link" type="button" onClick={handleLogout}>
             <i className="ri-logout-box-r-line" aria-hidden="true"></i> {menu.logout}
           </button>

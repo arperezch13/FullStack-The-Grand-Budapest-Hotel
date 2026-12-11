@@ -12,10 +12,27 @@
 }
 
 .admin-hero {
-    padding: 10.5rem 1.5rem 4.5rem;
+    padding: 10.5rem 1.5rem 3rem;
     background: var(--c-purple);
     color: var(--c-cream);
     text-align: center;
+}
+
+/* Onda inferior del banner: fondo crema de la página y forma en morado, como en el check-in */
+.admin-wave {
+    margin-top: -1px;
+    line-height: 0;
+    background: var(--c-cream);
+}
+
+.admin-wave svg {
+    display: block;
+    width: 100%;
+    height: 6.2rem;
+}
+
+.admin-wave path {
+    fill: var(--c-purple);
 }
 
 .admin-eyebrow {
@@ -50,7 +67,7 @@
     align-items: start;
     max-width: 72rem;
     margin: 0 auto;
-    padding: 3rem 1.5rem 8rem;
+    padding: 5rem 1.5rem 10rem;
 }
 
 .admin-card {
@@ -95,6 +112,13 @@
 
 .admin-row__info strong {
     font-size: 0.95rem;
+}
+
+.admin-row__confirm {
+    flex: 1 1 14rem;
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .admin-row__actions {
@@ -216,7 +240,11 @@
 
 @media (max-width: 600px) {
     .admin-hero {
-        padding: 9rem 1.2rem 4rem;
+        padding: 9rem 1.2rem 2.5rem;
+    }
+
+    .admin-wave svg {
+        height: 4.5rem;
     }
 
     .admin-card {

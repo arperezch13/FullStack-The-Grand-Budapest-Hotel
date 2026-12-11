@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+// Elementos a los que se puede llegar con el teclado (Tab) dentro del menú
 const FOCUSABLE = 'a[href], button:not([disabled])'
 
 export function useNavDrawer() {
   const [open, setOpenState] = useState(false)
+  // useRef (y no useState) porque este dato no debe provocar un nuevo renderizado al cambiar
   const restoreFocus = useRef(false)
 
   // Al abrir el drawer, se guarda si el foco estaba dentro del drawer para restaurarlo al cerrarlo
@@ -22,6 +24,7 @@ export function useNavDrawer() {
 
   // Clase en body y foco en el botón de cerrar o en el toggle al abrir/cerrar
   useEffect(() => {
+    // La clase en <body> permite al CSS animar el menú y bloquear el scroll de la página de fondo
     document.body.classList.toggle('nav-open', open)
 
     if (open) {
@@ -44,6 +47,8 @@ export function useNavDrawer() {
         return
       }
 
+      // Trampa de foco (accesibilidad): con Tab/Shift+Tab el foco da la vuelta dentro del menú
+      // en lugar de escaparse a la página que queda detrás
       if (event.key === 'Tab') {
         const drawer = document.getElementById('drawerPanel')
         if (!drawer) return

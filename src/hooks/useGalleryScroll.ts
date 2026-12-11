@@ -22,8 +22,11 @@ export function useGalleryScroll(refs: GalleryRefs, contentKey: string) {
     const centerText = textRef.current
     if (!section || !block || !leftPhoto || !rightPhoto || !centerText) return
 
+    // En pantallas pequeñas (tablet/móvil) la animación se calcula distinto: la sección no es tan alta
+    // y las fotos tienen que abrirse cuando el bloque ya está visible
     const compactQuery = window.matchMedia('(max-width: 1024px)')
 
+    // Se guardan las medidas para no leer el diseño (offsetTop...) en cada scroll, que es costoso
     let galleryStart = 0
     let galleryScrollRange = 1
     let textStart = 0.1
@@ -43,6 +46,7 @@ export function useGalleryScroll(refs: GalleryRefs, contentKey: string) {
         galleryScrollRange = Math.max(viewport * 0.5, 1)
 
         // El texto aparece cuando el hueco entre las fotos ya es tan ancho como él
+        // Se mide el ancho real del texto para que aparezca justo cuando el hueco entre las fotos le cabe
         const widest = Array.from(centerText.children).reduce((max, element) => {
           const range = document.createRange()
           range.selectNodeContents(element)
@@ -58,6 +62,7 @@ export function useGalleryScroll(refs: GalleryRefs, contentKey: string) {
       const scrollY = window.scrollY
 
       if (scrollY > galleryStart && scrollY < galleryStart + galleryScrollRange) {
+        // progress (0 a 1): cuánto se ha recorrido de la animación. Las fotos se desplazan ese % de su ancho
         const progress = (scrollY - galleryStart) / galleryScrollRange
         leftPhoto.style.transform = `translateX(-${progress * 100}%)`
         rightPhoto.style.transform = `translateX(${progress * 100}%)`
@@ -79,6 +84,7 @@ export function useGalleryScroll(refs: GalleryRefs, contentKey: string) {
       }
     }
 
+    // Una sola actualización por fotograma (requestAnimationFrame), aunque scroll se dispare muchas veces
     const schedule = () => {
       if (frameId === null) frameId = window.requestAnimationFrame(update)
     }
@@ -98,5 +104,6 @@ export function useGalleryScroll(refs: GalleryRefs, contentKey: string) {
       window.removeEventListener('resize', onResize)
       if (frameId !== null) window.cancelAnimationFrame(frameId)
     }
+  // contentKey cambia con el idioma: el texto central cambia de ancho y hay que recalcular las medidas
   }, [sectionRef, blockRef, leftRef, rightRef, textRef, contentKey])
 }

@@ -1,5 +1,5 @@
 /* Formulario para crear o editar una habitación (panel de administración).
-   Usa estado controlado. Los campos se guardan como texto y se convierten al enviar:
+  Usa estado controlado. Los campos se guardan como texto y se convierten al enviar:
    el precio a número y los servicios (separados por comas) a una lista. */
 
 import { useState } from 'react'
@@ -33,6 +33,8 @@ export default function RoomForm({ room, saving, error, onSubmit, onCancel }: Ro
     description: room?.description ?? '',
     amenities: room?.amenities.join(', ') ?? '',
   })
+  // localError: fallos detectados en el navegador antes de enviar.
+  // La prop "error" trae los que devuelve el servidor (validaciones del schema)
   const [localError, setLocalError] = useState('')
 
   // Un solo manejador para todos los campos: el atributo "name" del input indica cuál se cambia

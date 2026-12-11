@@ -17,10 +17,12 @@ export default function Suites() {
   const pageRef = useRef<HTMLDivElement>(null)
 
   useDocumentTitle(t.suites.pageTitle)
+  // rooms.length hace que se vuelva a buscar elementos a animar cuando llegan las habitaciones de la API
   useReveal(pageRef, rooms.length)
 
   // Tabla de precios para la placa del hero
   const prices = rooms.map((room) => room.price)
+  // Precio mínimo y máximo para la placa del hero; se protege el caso de lista vacía (Math.min de nada daría Infinity)
   const minPrice = prices.length ? Math.min(...prices) : 0
   const maxPrice = prices.length ? Math.max(...prices) : 0
 

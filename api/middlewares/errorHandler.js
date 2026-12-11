@@ -1,5 +1,6 @@
-/* Middleware de errores global (Express lo reconoce por tener 4 parámetros).
-   - Error de validación de Mongoose o id inválido → 400
+/* Middleware de errores global 
+
+  - Error de validación de Mongoose o id inválido → 400
    - Cualquier otro error inesperado → 500 */
 
 export const errorHandler = (err, _req, res, next) => {
@@ -17,7 +18,7 @@ export const errorHandler = (err, _req, res, next) => {
     return res.status(400).json({ success: false, error: 'ID inválido' });
   }
 
-  // Error con código propio (por ejemplo 401) o error interno del servidor (500)
+  // Error con código propio (401) o error interno del servidor (500)
   const status = err.statusCode || 500;
   if (status === 500) console.error('Error interno:', err);
   // En los 500 no se enseñan detalles internos al cliente

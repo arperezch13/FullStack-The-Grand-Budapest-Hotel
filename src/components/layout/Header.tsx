@@ -11,6 +11,7 @@ interface HeaderProps {
 
 export default function Header({ navOpen, onToggleNav }: HeaderProps) {
   const { t, lang, setLang } = useLanguage()
+  // scrolled = true al bajar más de 40 px: añade la clase is-scrolled y la cabecera se encoge
   const scrolled = useHeaderScroll()
 
   return (
@@ -41,6 +42,7 @@ export default function Header({ navOpen, onToggleNav }: HeaderProps) {
 
       {/* Zona derecha: selector de idioma (EN/ES) y opciones de sesión */}
       <div className="header-right">
+      {/* aria-pressed indica a los lectores de pantalla cuál de los dos idiomas está activo */}
       <div className="lang-switch">
         <button
           type="button"

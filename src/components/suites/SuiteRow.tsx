@@ -16,6 +16,7 @@ interface SuiteRowProps {
 export default function SuiteRow({ room, index }: SuiteRowProps) {
   const { t } = useLanguage()
 
+  // Las imágenes se buscan por slug en un archivo local; el texto se toma de las traducciones y, si no existe, de la propia habitación
   const images = roomImages[room.slug]
   // Texto traducido (si no hay traducción se usa el de la propia habitación)
   const text = t.rooms[room.slug]
@@ -52,6 +53,7 @@ export default function SuiteRow({ room, index }: SuiteRowProps) {
           <p className="suite-row__price">
             {room.price} € <span>{t.suites.perNight}</span>
           </p>
+          {/* El enlace lleva a reservar con la suite ya elegida (?suite=slug), que useBooking lee al cargar la página */}
           <Link className="suites-btn" to={`/book-now?suite=${room.slug}`}>
             {t.suites.bookNow}
           </Link>

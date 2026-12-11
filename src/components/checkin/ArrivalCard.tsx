@@ -27,6 +27,7 @@ export default function ArrivalCard({ form }: { form: CheckinFormState }) {
       (booking.children ? `, ${pluralize(booking.children, units.child, units.children)}` : '')
   }
 
+  // La tarjeta es un resumen "en vivo": se recalcula en cada render con los valores del formulario controlado
   const modeLabel = checkin.modes[form.mode].title
   const arrival = form.time ? `${modeLabel} · ${form.time}` : modeLabel
 
@@ -60,6 +61,8 @@ export default function ArrivalCard({ form }: { form: CheckinFormState }) {
         </div>
       </dl>
       <p className="arrival-card__note">{checkin.cardNote}</p>
+      {/* type="submit": este botón está dentro del <form> de CheckIn.tsx, así que al pulsarlo se ejecuta form.handleSubmit.
+          Se desactiva mientras se envía para evitar dobles envíos */}
       <button className="arrival-card__btn" type="submit" disabled={form.sending}>
         {form.sending ? checkin.completing : checkin.complete}
       </button>
